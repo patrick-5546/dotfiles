@@ -12,6 +12,7 @@ desktopApps = [
     { name = "DockDoor", cask = "dockdoor" },
     { name = "Ghostty", cask = "ghostty" },
     { name = "LinearMouse", cask = "linearmouse" },
+    { name = "Maccy", cask = "maccy" },
     { name = "Microsoft To Do", mas = 1274495053, msstore = "9NBLGGH5R558" },
     { name = "Nextcloud", cask = "nextcloud", winget = "Nextcloud.NextcloudDesktop" },
     # The new Outlook for Windows, not classic Outlook
