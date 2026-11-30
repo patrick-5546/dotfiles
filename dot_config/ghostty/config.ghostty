@@ -6,3 +6,6 @@ mouse-hide-while-typing = true
 # A drop-down terminal without taking over macOS's Command+` shortcut.
 quick-terminal-size = 40%
 keybind = global:ctrl+alt+backquote=toggle_quick_terminal
+
+# Open new windows in the home directory (tabs and splits still inherit).
+window-inherit-working-directory = false
