@@ -38,11 +38,6 @@ return {
             -- },
           },
         },
-        formatters = {
-          file = {
-            truncate = 60,
-          },
-        },
       },
     },
   },
