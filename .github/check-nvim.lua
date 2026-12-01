@@ -136,7 +136,7 @@ end
 -- already, and opening the others, which don't exist, makes new files
 local servers = {
   { file = "check.py", names = { vim.g.lazyvim_python_lsp or "pyright", vim.g.lazyvim_python_ruff or "ruff" } },
-  { file = "check.md", names = { "marksman", "rumdl" } },
+  { file = "check.md", names = { "rumdl" } },
   { file = "check.sv", names = { "verible" } },
 }
 
