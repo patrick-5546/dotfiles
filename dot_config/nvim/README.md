@@ -38,5 +38,5 @@ and started from its [starter](https://github.com/LazyVim/starter), whose [LICEN
         - The file and grep pickers, and the explorer, include hidden files
     - [`tmux-navigator.lua`](lua/plugins/tmux-navigator.lua): Ctrl+H, J, K and L move between Neovim windows and tmux
       panes
-    - [`tokyonight.lua`](lua/plugins/tokyonight.lua): the night style, with transparent backgrounds
+    - [`tokyonight.lua`](lua/plugins/tokyonight.lua): the night style
     - [`treesitter.lua`](lua/plugins/treesitter.lua): installs the SystemVerilog parser, which is also Verilog's
