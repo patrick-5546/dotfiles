@@ -52,6 +52,25 @@ local function check_plugins()
   say(("lazy.nvim installed %d of %d plugins"):format(installed, count))
 end
 
+-- An install that failed while Neovim started, before this file could watch
+-- it, is only in Mason's log
+local function logged_install_error(name)
+  local log = io.open(vim.fs.joinpath(vim.fn.stdpath("log"), "mason.log"))
+  if not log then
+    return nil
+  end
+  local marker = ("Installation failed for Package(name=%s) error="):format(name)
+  local logged ---@type string?
+  for line in log:lines() do
+    local start = line:find(marker, 1, true)
+    if start then
+      logged = line:sub(start + #marker):gsub("^'(.*)'$", "%1"):gsub("\\n", " ")
+    end
+  end
+  log:close()
+  return logged
+end
+
 local function check_mason()
   local registry = require("mason-registry")
   -- mason-lspconfig only installs the language servers when Neovim has a UI, so
@@ -90,7 +109,10 @@ local function check_mason()
     if pkg:is_installed() then
       installed[#installed + 1] = pkg.name
     else
-      local reason = install_errors[pkg.name] or (pkg:is_installing() and "timed out" or "didn't start")
+      local reason = install_errors[pkg.name]
+        or (pkg:is_installing() and "timed out")
+        or logged_install_error(pkg.name)
+        or "didn't start"
       problem(("Mason didn't install %s: %s"):format(pkg.name, reason))
     end
   end
