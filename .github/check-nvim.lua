@@ -99,16 +99,18 @@ local function check_mason()
 end
 
 local function check_parsers()
-  local TS = require("nvim-treesitter")
   -- The parsers LazyVim installs. Their dependencies only have queries
   local langs = require("nvim-treesitter.config").norm_languages(
     LazyVim.opts("nvim-treesitter").ensure_installed,
     { unsupported = true, dependencies = true }
   )
+  -- LazyVim's list of installed parsers, which it updates once they've all
+  -- installed. A parser's file exists while nvim-treesitter copies it into
+  -- place, and loading it then can crash Neovim
   local function missing()
-    local installed = TS.get_installed("parsers")
+    local installed = LazyVim.treesitter.get_installed()
     return vim.tbl_filter(function(lang)
-      return not vim.list_contains(installed, lang)
+      return not installed[lang]
     end, langs)
   end
   wait(10, function()
