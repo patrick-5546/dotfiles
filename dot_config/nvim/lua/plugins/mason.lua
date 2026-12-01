@@ -1,6 +1,6 @@
 return {
   {
-    -- https://github.com/williamboman/mason.nvim
+    -- https://github.com/mason-org/mason.nvim
     "mason-org/mason.nvim",
     -- registry: https://mason-registry.dev/registry/list
     opts = function(_, opts)

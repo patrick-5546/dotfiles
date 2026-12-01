@@ -1,11 +1,9 @@
 return {
   {
-    {
-      "folke/persistence.nvim",
-      event = "BufReadPre",
-      opts = {
-        branch = false,
-      },
+    -- https://github.com/folke/persistence.nvim
+    "folke/persistence.nvim",
+    opts = {
+      branch = false,
     },
   },
 }
