@@ -1,7 +1,8 @@
 -- Checks that Neovim is ready to use the first time it starts after the
 -- dotfiles install: lazy.nvim installs the plugins, Mason installs the tools
--- and language servers, nvim-treesitter builds the parsers, and the Python
--- language servers start. The test scripts run it on a new Python file:
+-- and language servers, nvim-treesitter builds the parsers, the language
+-- servers start for Python, Markdown and SystemVerilog files, and conform
+-- formats Markdown with rumdl. The test scripts run it on a new Python file:
 --   nvim --headless check.py -S check-nvim.lua
 -- It reports what it checked and the problems it finds on stderr, and exits
 -- with status 1 if there are any.
@@ -129,32 +130,76 @@ local function check_parsers()
   say(("nvim-treesitter installed %d of %d parsers"):format(#langs - #missed, #langs))
 end
 
-local function check_language_servers(buf)
-  local names = { vim.g.lazyvim_python_lsp or "pyright", vim.g.lazyvim_python_ruff or "ruff" }
-  local function started(name)
-    return vim.iter(vim.lsp.get_clients({ bufnr = buf, name = name })):any(function(client)
-      return client.initialized
-    end)
-  end
-  wait(2, function()
-    return vim.iter(names):all(started)
-  end)
+-- The language servers that should start for each file. check.py is open
+-- already, and opening the others, which don't exist, makes new files
+local servers = {
+  { file = "check.py", names = { vim.g.lazyvim_python_lsp or "pyright", vim.g.lazyvim_python_ruff or "ruff" } },
+  { file = "check.md", names = { "marksman", "rumdl" } },
+  { file = "check.sv", names = { "verible" } },
+}
 
-  for _, name in ipairs(names) do
-    if started(name) then
-      say(("The %s language server started"):format(name))
-    else
-      problem(("The %s language server didn't start for %s"):format(name, vim.api.nvim_buf_get_name(buf)))
+local function check_language_servers()
+  for _, file in ipairs(servers) do
+    if vim.fn.expand("%:t") ~= file.file then
+      vim.cmd.edit(file.file)
+    end
+    local buf = vim.api.nvim_get_current_buf()
+    local function started(name)
+      return vim.iter(vim.lsp.get_clients({ bufnr = buf, name = name })):any(function(client)
+        return client.initialized
+      end)
+    end
+    wait(2, function()
+      return vim.iter(file.names):all(started)
+    end)
+
+    for _, name in ipairs(file.names) do
+      if started(name) then
+        say(("The %s language server started for %s"):format(name, file.file))
+      else
+        problem(("The %s language server didn't start for %s"):format(name, vim.api.nvim_buf_get_name(buf)))
+      end
     end
   end
 end
 
-local function check()
+-- Formats Markdown with rumdl through conform, as <leader>cf does, but without
+-- falling back to rumdl's language server, which would hide a problem
+local function check_formatting()
+  vim.cmd.edit("check.md")
   local buf = vim.api.nvim_get_current_buf()
+  local conform = require("conform")
+  local formatters = vim.tbl_map(function(formatter)
+    return formatter.name
+  end, conform.list_formatters_to_run(buf))
+  if not vim.list_contains(formatters, "rumdl") then
+    local listed = #formatters > 0 and table.concat(formatters, ", ") or "nothing"
+    problem(("conform would format Markdown with %s, not rumdl"):format(listed))
+    return
+  end
+
+  -- rumdl removes the second blank line
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, { "# Check", "", "", "Text" })
+  local format_error ---@type string?
+  conform.format({ bufnr = buf, lsp_format = "never", timeout_ms = 60 * 1000 }, function(err)
+    format_error = err
+  end)
+  local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+  if format_error then
+    problem("conform couldn't format Markdown with rumdl: " .. format_error)
+  elseif not vim.deep_equal(lines, { "# Check", "", "Text" }) then
+    problem("rumdl didn't format Markdown as expected: " .. vim.inspect(lines))
+  else
+    say("conform formatted Markdown with rumdl")
+  end
+end
+
+local function check()
   check_plugins()
   check_mason()
   check_parsers()
-  check_language_servers(buf)
+  check_language_servers()
+  check_formatting()
 end
 
 -- Runs once startup finishes, like a session where you open a file
