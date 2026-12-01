@@ -7,7 +7,8 @@ My Neovim configuration, based on [LazyVim](https://www.lazyvim.org) and started
 - [`lua/config/lazy.lua`](lua/config/lazy.lua): installs [lazy.nvim](https://lazy.folke.io), which loads LazyVim, the
   [extras](https://www.lazyvim.org/extras) I use, and my plugin specs
 - [`lua/config`](lua/config): my options, keymaps and autocmds, on top of LazyVim's
-- [`lua/plugins`](lua/plugins): a file for each plugin that I add or change, named after its repository without `.nvim`
+- [`lua/plugins`](lua/plugins): a file for each plugin that I add or change, named after it without `nvim-`, `vim-` or
+  `.nvim`
 - [`lazy-lock.json`](lazy-lock.json): the plugins' versions, which `:Lazy update` updates
 
 [Mason](https://github.com/mason-org/mason.nvim) installs the language servers, linters and formatters that LazyVim and

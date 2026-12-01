@@ -13,3 +13,10 @@
 .config/nvim/after/ftplugin/systemverilog.lua
 .config/nvim/after/ftplugin/verilog.lua
 .config/nvim/lua/plugins/example.lua
+
+# The old names of renamed plugin specs. lazy.nvim loads every file in
+# lua/plugins, so it would load these as well as the renamed ones
+.config/nvim/lua/plugins/nvim-lint.lua
+.config/nvim/lua/plugins/nvim-lspconfig.lua
+.config/nvim/lua/plugins/nvim-treesitter.lua
+.config/nvim/lua/plugins/vim-tmux-navigator.lua
