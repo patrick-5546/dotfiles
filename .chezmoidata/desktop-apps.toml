@@ -11,6 +11,8 @@ desktopApps = [
     { name = "Docker Desktop", cask = "docker-desktop", winget = "Docker.DockerDesktop" },
     { name = "DockDoor", cask = "dockdoor" },
     { name = "Ghostty", cask = "ghostty" },
+    # Lets snacks.nvim show images other than PNGs in Neovim
+    { name = "ImageMagick", formula = "imagemagick" },
     { name = "LinearMouse", cask = "linearmouse" },
     { name = "Maccy", cask = "maccy" },
     { name = "Microsoft To Do", mas = 1274495053, msstore = "9NBLGGH5R558" },

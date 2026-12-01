@@ -20,6 +20,9 @@ return {
           ]],
         },
       },
+      -- show images in image files and inline in markdown; needs Ghostty
+      -- (kitty graphics protocol) and tmux allow-passthrough
+      image = { enabled = true },
       picker = {
         sources = {
           files = { hidden = true },
