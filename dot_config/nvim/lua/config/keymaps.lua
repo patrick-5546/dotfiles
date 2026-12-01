@@ -2,7 +2,7 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
--- Shortcut to use blackhole register by default
+-- So that deleting doesn't overwrite the clipboard
 vim.keymap.set("n", "d", '"_d', { noremap = true, desc = "which_key_ignore" })
 vim.keymap.set("v", "d", '"_d', { noremap = true, desc = "which_key_ignore" })
 vim.keymap.set("n", "D", '"_D', { noremap = true, desc = "which_key_ignore" })
@@ -16,7 +16,7 @@ vim.keymap.set("v", "x", '"_x', { noremap = true, desc = "which_key_ignore" })
 vim.keymap.set("n", "X", '"_X', { noremap = true, desc = "which_key_ignore" })
 vim.keymap.set("v", "X", '"_X', { noremap = true, desc = "which_key_ignore" })
 
--- Shortcut to use clipboard with <leader>
+-- In normal mode, <leader>c and <leader>x are LazyVim's code and diagnostics groups
 vim.keymap.set("n", "<leader>d", "d", { noremap = true, desc = "which_key_ignore" })
 vim.keymap.set("v", "<leader>d", "d", { noremap = true, desc = "which_key_ignore" })
 vim.keymap.set("n", "<leader>D", "D", { noremap = true, desc = "which_key_ignore" })
@@ -35,5 +35,5 @@ vim.keymap.set("v", "<leader>X", "X", { noremap = true, desc = "which_key_ignore
 vim.keymap.set("i", "<C-H>", "<C-W>", { noremap = true, desc = "which_key_ignore" })
 vim.keymap.set("i", "<C-BS>", "<C-W>", { noremap = true, desc = "which_key_ignore" })
 
--- So that cursor does not jump back to where you started selection
+-- y moves the cursor to the start of the selection, and gv<Esc> moves it back
 vim.keymap.set("v", "y", "ygv<Esc>", { noremap = true, desc = "which_key_ignore" })

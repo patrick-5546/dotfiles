@@ -1,7 +1,6 @@
 return {
   {
-    -- https://github.com/patrick-5546/snacks.nvim: my fork of https://github.com/folke/snacks.nvim, whose
-    -- statuscolumn separates the relative and absolute line numbers
+    -- https://github.com/patrick-5546/snacks.nvim: my fork of https://github.com/folke/snacks.nvim
     "patrick-5546/snacks.nvim",
     keys = {
       -- mimic vs code quick open
@@ -22,8 +21,7 @@ return {
           ]],
         },
       },
-      -- show images in image files and inline in markdown; needs Ghostty
-      -- (kitty graphics protocol) and tmux allow-passthrough
+      -- needs Ghostty (kitty graphics protocol) and tmux allow-passthrough
       image = { enabled = true },
       picker = {
         sources = {
