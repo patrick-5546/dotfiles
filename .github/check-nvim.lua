@@ -21,9 +21,9 @@ local function wait(minutes, done)
   return vim.wait(minutes * 60 * 1000, done, 1000)
 end
 
--- Opening the file already started Mason's installs, so record their errors
--- before they can fail. An error here would stop the check from running, so
--- it's reported instead
+-- Opening the file can already have started Mason's installs, so record their
+-- errors before they can fail. An error here would stop the check from
+-- running, so it's reported instead
 local install_errors = {} ---@type table<string, string>
 local watching, watch_error = pcall(function()
   require("mason-registry"):on("package:install:failed", function(pkg, err)
@@ -71,9 +71,16 @@ local function check_mason()
       problem("Mason's registry doesn't have " .. name)
     end
   end
+  -- The installs start once Mason's registry is up to date, which is after
+  -- startup when it needs an update, so wait for them to start, then to finish
+  wait(2, function()
+    return vim.iter(packages):all(function(name, pkg)
+      return pkg:is_installed() or pkg:is_installing() or install_errors[name] ~= nil
+    end)
+  end)
   wait(10, function()
     return vim.iter(packages):all(function(_, pkg)
-      return pkg:is_installed() or not pkg:is_installing()
+      return not pkg:is_installing()
     end)
   end)
 
