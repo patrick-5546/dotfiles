@@ -30,8 +30,10 @@ vim.keymap.set("v", "<leader>x", "x", { noremap = true, desc = "which_key_ignore
 vim.keymap.set("n", "<leader>X", "X", { noremap = true, desc = "which_key_ignore" })
 vim.keymap.set("v", "<leader>X", "X", { noremap = true, desc = "which_key_ignore" })
 
--- Ctrl+backspace deletes entire word
+-- Ctrl+Backspace arrives as <C-H> in tmux, and as <C-BS> with the kitty keyboard protocol, which Neovim turns on in
+-- terminals such as Ghostty
 vim.keymap.set("i", "<C-H>", "<C-W>", { noremap = true, desc = "which_key_ignore" })
+vim.keymap.set("i", "<C-BS>", "<C-W>", { noremap = true, desc = "which_key_ignore" })
 
 -- So that cursor does not jump back to where you started selection
 vim.keymap.set("v", "y", "ygv<Esc>", { noremap = true, desc = "which_key_ignore" })
