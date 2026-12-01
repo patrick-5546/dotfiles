@@ -5,3 +5,11 @@
 .config/yazi/flavors/tokyo-night.yazi/LICENSE-tmtheme
 .config/yazi/flavors/tokyo-night.yazi/README.md
 .config/yazi/flavors/tokyo-night.yazi/preview.png
+
+# Left by older versions of the Neovim config: LazyVim's starter examples and
+# neoconf settings, which nothing loaded, and Verilog's comment format, which
+# Neovim sets itself
+.config/nvim/.neoconf.json
+.config/nvim/after/ftplugin/systemverilog.lua
+.config/nvim/after/ftplugin/verilog.lua
+.config/nvim/lua/plugins/example.lua
