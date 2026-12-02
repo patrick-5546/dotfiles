@@ -27,7 +27,9 @@ and started from its [starter](https://github.com/LazyVim/starter), whose [LICEN
     - [`lspconfig.lua`](lua/plugins/lspconfig.lua): Verible's problems show once
     - [`lualine.lua`](lua/plugins/lualine.lua): shows up to 8 parts of the file's path, not 3
     - [`mason.lua`](lua/plugins/mason.lua): installs rumdl and Verible, and not markdownlint-cli2
-    - [`persistence.lua`](lua/plugins/persistence.lua): a session for each folder, not each branch
+    - [`persistence.lua`](lua/plugins/persistence.lua):
+        - A session for each folder, not each branch
+        - None when Neovim starts on files, as tools that open `$EDITOR` do, until you restore one
     - [`render-markdown.lua`](lua/plugins/render-markdown.lua): nothing fills the space around code blocks' language
       names
     - [`snacks.lua`](lua/plugins/snacks.lua):
