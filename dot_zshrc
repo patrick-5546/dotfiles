@@ -19,7 +19,6 @@ if [[ -n $WSL_DISTRO_NAME ]]; then
     }
 fi
 
-# Enable colors and change prompt:
 autoload -U colors && colors
 
 # Basic auto/tab complete:
@@ -42,16 +41,12 @@ zmodload zsh/complist
 # zsh's SCCS completion also claims delta
 compdef _delta delta
 
-# Set completion style
 zstyle ':completion:*' menu select
 
 # Include hidden files in completions
 _comp_options+=(globdots)
 
-# History configuration
 source $HOME/.config/zsh/history.zsh
-
-# Functions
 source $HOME/.config/zsh/functions.zsh
 
 # vi mode
@@ -73,11 +68,11 @@ zle -N zle-line-init
 
 echo -ne '\e[5 q' # Use beam shape cursor on startup.
 
-# Edit line in vim with ctrl-e:
+# Edit the command in Neovim, $VISUAL, with Ctrl-E
 autoload edit-command-line; zle -N edit-command-line
 bindkey '^e' edit-command-line
 
-# Bind up/down to widgets that respect hist_find_no_dups
+# Up and down find the commands that start with what's typed, skipping repeats
 autoload -U up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
@@ -86,7 +81,6 @@ bindkey "^[OA" up-line-or-beginning-search
 bindkey "^[[B" down-line-or-beginning-search
 bindkey "^[OB" down-line-or-beginning-search
 
-# Aliases
 source $HOME/.config/zsh/aliases.zsh
 
 # Environment Variables
@@ -100,14 +94,11 @@ export DOCKER_BUILDKIT=1
 eval "$($HOME/.local/bin/mise activate zsh)"
 
 # fzf configuration
-# Use fd (https://github.com/sharkdp/fd) instead of the default find command for listing path candidates.
-# - The first argument to the function ($1) is the base path to start traversal
-# - See the source code (completion.{bash,zsh}) for the details.
+# fzf's ** completion lists paths and folders with fd, like FZF_DEFAULT_COMMAND
 _fzf_compgen_path() {
   fd --hidden --follow --exclude ".git" . "$1"
 }
 
-# Use fd to generate the list for directory completion
 _fzf_compgen_dir() {
   fd --type d --hidden --follow --exclude ".git" . "$1"
 }
