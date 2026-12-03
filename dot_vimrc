@@ -569,14 +569,28 @@ if 1
   let g:netrw_liststyle = 3
   let g:netrw_winsize = -40
   let g:netrw_list_hide = '^\.git/$,^\.DS_Store$'
+  " Not in the tabline or Shift+H and L, like LazyVim's explorer: netrw's buffers, and the folder
+  " that vim . opens
+  autocmd vimrc FileType netrw setlocal nobuflisted
+  autocmd vimrc BufEnter * if isdirectory(expand('<amatch>'))
+        \ | call setbufvar(str2nr(expand('<abuf>')), '&buflisted', 0) | endif
   function! s:explore(repository) abort
     " Without a folder, Lexplore closes the explorer that it opened
     if exists('t:netrw_lexbufnr') && bufwinnr(t:netrw_lexbufnr) > 0
       Lexplore
       return
     endif
+    let l:last = bufnr('$')
     let l:dir = a:repository ? s:git_paths()[0] : ''
     execute 'Lexplore' fnameescape(empty(l:dir) ? getcwd() : l:dir)
+    " Lexplore opens the explorer in a new empty buffer, which it leaves behind when netrw shows
+    " its earlier buffer for the folder instead
+    for l:buf in range(l:last + 1, bufnr('$'))
+      if bufexists(l:buf) && empty(bufname(l:buf)) && bufwinnr(l:buf) == -1
+            \ && !getbufvar(l:buf, '&modified')
+        execute 'silent! bwipeout' l:buf
+      endif
+    endfor
   endfunction
   nnoremap <silent> <Space>e :call <SID>explore(1)<CR>
   nnoremap <silent> <Space>E :call <SID>explore(0)<CR>
