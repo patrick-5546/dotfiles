@@ -3,7 +3,7 @@ return {
     -- https://github.com/xvzc/chezmoi.nvim
     "xvzc/chezmoi.nvim",
 
-    -- disable init function that runs chezmoi edit on file enter
+    -- In place of the chezmoi extra's init, which applies files in chezmoi's source each time they're saved
     init = function() end,
   },
 }
