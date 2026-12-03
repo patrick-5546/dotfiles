@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # The actions that the workflow uses. mise.lock pins the other tools, which `mise upgrade` updates.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week before adopting a release, as mise's minimum_release_age does: most compromised
+    # releases are found and pulled within days.
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
