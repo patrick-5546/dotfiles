@@ -122,7 +122,7 @@ bindkey -M viins '^T' self-insert
 source $HOME/.local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Atuin: https://github.com/atuinsh/atuin
-eval "$(atuin init zsh --disable-up-arrow --disable-ai)"
+eval "$(atuin init zsh --disable-up-arrow)"
 
 # Zoxide: https://github.com/ajeetdsouza/zoxide
 eval "$(zoxide init zsh)"

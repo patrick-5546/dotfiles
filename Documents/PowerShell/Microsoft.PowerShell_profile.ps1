@@ -49,7 +49,7 @@ $env:FZF_DEFAULT_COMMAND = 'fd --hidden --follow --exclude .git'
 
 # Atuin: https://github.com/atuinsh/atuin
 # Replaces Ctrl+r. The Up arrow keeps the prefix search above
-atuin init powershell --disable-up-arrow --disable-ai | Out-String | Invoke-Expression
+atuin init powershell --disable-up-arrow | Out-String | Invoke-Expression
 
 # Prompt
 Invoke-Expression (&starship init powershell)
