@@ -24,4 +24,7 @@
 [".config/btop/themes/LICENSE-tokyonight"]
     type = "file"
     url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/LICENSE"
+[".config/ghostty/themes/tokyonight_night"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/extras/ghostty/tokyonight_night"
 {{- end }}

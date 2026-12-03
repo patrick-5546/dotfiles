@@ -1,5 +1,6 @@
-# Match the TokyoNight style used by Neovim and the other terminal tools.
-theme = TokyoNight Night
+# TokyoNight Night from tokyonight.nvim (see .chezmoiexternal.toml), as in Neovim. Ghostty's built-in
+# copy reuses the normal colors as the bright ones.
+theme = tokyonight_night
 
 mouse-hide-while-typing = true
 
