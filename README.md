@@ -15,18 +15,18 @@ The files I think are most notable are listed below:
 - Neovim configuration, based off [LazyVim](https://www.lazyvim.org): [`dot_config/nvim`](./dot_config/nvim)
 - Vim configuration that mirrors the Neovim one, with the same keymaps, options and theme where Vim has them, but
   no plugins: [`dot_vimrc`](./dot_vimrc)
-    - Loads without errors in any Vim from 7.4 on, even the vi of minimal installs, which lacks scripting
-    - Copy it to machines without the dotfiles with
-      `curl -fsSL https://raw.githubusercontent.com/patrick-5546/dotfiles/main/dot_vimrc -o ~/.vimrc`
+  - Loads without errors in any Vim from 7.4 on, even the vi of minimal installs, which lacks scripting
+  - Copy it to machines without the dotfiles with
+    `curl -fsSL https://raw.githubusercontent.com/patrick-5546/dotfiles/main/dot_vimrc -o ~/.vimrc`
 - Tmux configuration: [`dot_tmux.conf`](./dot_tmux.conf)
-    - Integrated with neovim and vim: uses same theme, seamless navigation between tmux and their splits
-    - Plugins are installed with [tpm](https://github.com/tmux-plugins/tpm) whenever the configuration changes
+  - Integrated with neovim and vim: uses same theme, seamless navigation between tmux and their splits
+  - Plugins are installed with [tpm](https://github.com/tmux-plugins/tpm) whenever the configuration changes
 - Installation scripts: improve and standardize the CLI across operating systems. chezmoi reruns each one only when
   it changes
-    - CLI tools are installed and updated with [mise](https://mise.jdx.dev), with their versions pinned in its
-      lockfile: [`dot_config/mise`](./dot_config/mise)
-    - Desktop apps are listed once for macOS and Windows:
-      [`.chezmoidata/desktop-apps.toml`](./.chezmoidata/desktop-apps.toml)
+  - CLI tools are installed and updated with [mise](https://mise.jdx.dev), with their versions pinned in its
+    lockfile: [`dot_config/mise`](./dot_config/mise)
+  - Desktop apps are listed once for macOS and Windows:
+    [`.chezmoidata/desktop-apps.toml`](./.chezmoidata/desktop-apps.toml)
 - Encryption: files with sensitive information are
   [encrypted](https://www.chezmoi.io/user-guide/frequently-asked-questions/encryption/) with age
 - CI: lints the templates for each OS, the Markdown and the workflow, and checks that the Vim configuration loads in
@@ -41,25 +41,27 @@ The files I think are most notable are listed below:
 1. Install the prerequisites
     - Ubuntu: [curl](https://curl.se/download.html), to install chezmoi. chezmoi installs git, zsh and the other
       packages it needs with apt
+
     - macOS: git, from the Xcode Command Line Tools: `xcode-select --install`. If you're installing the desktop apps,
       sign in to the App Store, which some of them come from
+
     - Windows: PowerShell 7, which the profile and chezmoi's scripts run in, and Git, which chezmoi, Neovim and yazi
       use. Install them with winget:
 
-      ```powershell
+      ```text
       winget install --exact --id Microsoft.PowerShell --source winget
       winget install --exact --id Git.Git --source winget
       ```
 
 2. Install chezmoi in `~/.local/bin`, pulling and applying the latest changes. On Ubuntu and macOS:
 
-    ```sh
+    ```text
     sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply patrick-5546
     ```
 
    On Windows, in a new PowerShell 7 terminal:
 
-    ```powershell
+    ```text
     iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '~/.local/bin' -- init --apply patrick-5546"
     ```
 
@@ -69,6 +71,7 @@ The files I think are most notable are listed below:
           the ones that are already installed
 
       It saves the answers in `~/.config/chezmoi/chezmoi.yaml`. Run `chezmoi init --prompt` to answer again
+
     - Then chezmoi's scripts install what's missing. Enter your password, or allow the installers that ask for
       administrator rights, when they ask
         - The packages that the dotfiles and Neovim need: with apt on Ubuntu, and gcc ([WinLibs](https://winlibs.com))
@@ -76,10 +79,11 @@ The files I think are most notable are listed below:
         - mise in `~/.local/bin`, and the tools in its config. On Windows, it adds `~\.local\bin` to your Path
         - `gh auth login`, if you aren't logged in to GitHub. git gets its GitHub credentials from gh
         - The desktop apps: with Homebrew on macOS, which it installs first if it's missing, and winget on Windows
+
     - On Windows, if Documents is in OneDrive, PowerShell looks for its profile there instead of in `~\Documents`,
       where chezmoi puts it. Add a profile there that loads chezmoi's:
 
-      ```powershell
+      ```text
       New-Item -Force $PROFILE -Value '. "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"'
       ```
 
@@ -87,7 +91,7 @@ The files I think are most notable are listed below:
 
 3. Keep everything up to date
 
-    ```sh
+    ```text
     chezmoi update                 # pull and apply the latest changes
     mise upgrade                   # upgrade the tools, which updates mise.lock
     chezmoi re-add ~/.config/mise  # save mise.lock, then commit and push it
