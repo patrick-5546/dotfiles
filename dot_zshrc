@@ -19,8 +19,6 @@ if [[ -n $WSL_DISTRO_NAME ]]; then
     }
 fi
 
-autoload -U colors && colors
-
 # Basic auto/tab complete:
 fpath=($HOME/.config/zsh/completions $fpath)
 autoload -Uz compinit
@@ -87,7 +85,6 @@ export PATH=$HOME/.cargo/bin:$PATH
 export PATH=$HOME/.local/bin:$PATH
 export VISUAL=nvim
 export EDITOR="$VISUAL"
-export DOCKER_BUILDKIT=1
 
 # Tools installed by mise: https://mise.jdx.dev
 eval "$($HOME/.local/bin/mise activate zsh)"
