@@ -7,13 +7,5 @@ show_tabs = false
 # Enter runs the command, and Tab puts it in the prompt to edit
 enter_accept = true
 
-[stats]
-
-[keys]
-
 [sync]
 records = true
-
-[preview]
-
-[daemon]
