@@ -8,7 +8,7 @@ function Set-LocationUp {
     .SYNOPSIS
         Goes up a directory.
     .INPUTS
-        System.String
+        None
     .OUTPUTS
         None
     .LINK
@@ -38,7 +38,7 @@ function Set-LocationUp2 {
     .SYNOPSIS
         Goes up two directories.
     .INPUTS
-        System.String
+        None
     .OUTPUTS
         None
     .LINK
