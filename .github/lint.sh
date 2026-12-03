@@ -2,9 +2,10 @@
 # Renders the chezmoi templates for each OS, answering yes and then no to the
 # prompts, and checks them along with the files that aren't templates: shell
 # scripts with shellcheck, zsh files with zsh -n, PowerShell with its parser,
-# TOML, YAML and git config syntax, Markdown with rumdl, and that dot_vimrc
-# loads in vim and vim.tiny (vi without +eval) without errors. Needs chezmoi,
-# zsh, and the tools in mise.toml.
+# TOML, YAML and git config syntax, Markdown with rumdl, the GitHub workflows
+# with actionlint and zizmor, and that dot_vimrc loads in vim and vim.tiny (vi
+# without +eval) without errors. Needs chezmoi, zsh, and the tools in mise.toml.
+# zizmor runs its online audits only with GH_TOKEN, which CI sets.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -76,6 +77,15 @@ done
 
 echo "# Markdown, with .rumdl.toml's settings"
 git ls-files -z '*.md' | xargs -0 rumdl check
+
+echo "# GitHub workflows"
+# actionlint also runs shellcheck on the workflow's scripts
+actionlint
+if [ -n "${GH_TOKEN:-}" ]; then
+    zizmor --quiet .github
+else
+    zizmor --quiet --offline .github
+fi
 
 echo "# dot_vimrc, in the Vims that are installed, including vi without +eval"
 for vim in vim vim.tiny; do
