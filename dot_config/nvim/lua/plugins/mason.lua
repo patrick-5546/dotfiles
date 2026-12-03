@@ -11,7 +11,8 @@ return {
       -- The language servers that Mason installs start by themselves, through mason-lspconfig
       vim.list_extend(opts.ensure_installed, {
         "rumdl", -- Markdown
-        "verible", -- SystemVerilog
+        "slang-server", -- SystemVerilog: definitions, references and hovers across files, and slang's problems
+        "verible", -- SystemVerilog: style problems and formatting
       })
     end,
   },
