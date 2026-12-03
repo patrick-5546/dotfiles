@@ -35,13 +35,49 @@
         - gd - jump to definition
         - gh - equivalent to hovering mouse over wherever the cursor is
      */
-    "vim.vimrc.enable": true,
     "vim.leader": " ",
     "vim.useSystemClipboard": true,
     "vim.hlsearch": true,
     "vim.whichwrap": "b,w,h,l",
     "vim.easymotion": true,  // <leader><leader> f <char> - search for <char> forwards (F for backwards)
     "vim.surround": true,  // cs"' - change surrounding double to single quotes
+    // Like dot_config/nvim/lua/config/keymaps.lua: d, c, x and their capitals delete without copying,
+    // and with the leader before them they cut, except for <leader>c and <leader>x in normal mode
+    "vim.normalModeKeyBindingsNonRecursive": [
+        { "before": ["d"], "after": ["\"", "_", "d"] },
+        { "before": ["D"], "after": ["\"", "_", "D"] },
+        { "before": ["c"], "after": ["\"", "_", "c"] },
+        { "before": ["C"], "after": ["\"", "_", "C"] },
+        { "before": ["x"], "after": ["\"", "_", "x"] },
+        { "before": ["X"], "after": ["\"", "_", "X"] },
+        { "before": ["<leader>", "d"], "after": ["d"] },
+        { "before": ["<leader>", "D"], "after": ["D"] },
+        { "before": ["<leader>", "C"], "after": ["C"] },
+        { "before": ["<leader>", "X"], "after": ["X"] },
+        // Neovim's and LazyVim's
+        { "before": ["Y"], "after": ["y", "$"] },
+        { "before": ["<C-h>"], "after": ["<C-w>", "h"] },
+        { "before": ["<C-j>"], "after": ["<C-w>", "j"] },
+        { "before": ["<C-k>"], "after": ["<C-w>", "k"] },
+        { "before": ["<C-l>"], "after": ["<C-w>", "l"] },
+        { "before": ["<leader>", "u", "r"], "commands": [":nohlsearch"] },
+    ],
+    "vim.visualModeKeyBindingsNonRecursive": [
+        { "before": ["d"], "after": ["\"", "_", "d"] },
+        { "before": ["D"], "after": ["\"", "_", "D"] },
+        { "before": ["c"], "after": ["\"", "_", "c"] },
+        { "before": ["C"], "after": ["\"", "_", "C"] },
+        { "before": ["x"], "after": ["\"", "_", "x"] },
+        { "before": ["X"], "after": ["\"", "_", "X"] },
+        { "before": ["<leader>", "d"], "after": ["d"] },
+        { "before": ["<leader>", "D"], "after": ["D"] },
+        { "before": ["<leader>", "c"], "after": ["c"] },
+        { "before": ["<leader>", "C"], "after": ["C"] },
+        { "before": ["<leader>", "x"], "after": ["x"] },
+        { "before": ["<leader>", "X"], "after": ["X"] },
+        // y leaves the cursor where it was
+        { "before": ["y"], "after": ["y", "g", "v", "<Esc>"] },
+    ],
     "vim.normalModeKeyBindings": [
         // Move current tab to another group
         {
