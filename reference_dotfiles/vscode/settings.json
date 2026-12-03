@@ -19,7 +19,7 @@
     "editor.suggestSelection": "first",
     "[plaintext]": {"editor.wordBasedSuggestions": false},
     "[javascript]": {"editor.fontLigatures": true},
-    "[markdown]": {"editor.defaultFormatter": "rvben.rumdl"},  // as in Neovim, with each project's rumdl settings
+    "[markdown]": {"editor.defaultFormatter": "rvben.rumdl"},  // Zensical Studio, which notes recommends, formats Markdown too
 
     // Terminal
     "terminal.integrated.allowChords": false,

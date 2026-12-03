@@ -74,7 +74,7 @@ for file in $(git ls-files '*.toml' '*.lock' ':!:.chezmoiexternal.toml'); do
     toml "$file"
 done
 
-echo "# Markdown, with .rumdl.toml's settings"
+echo "# Markdown"
 git ls-files -z '*.md' | xargs -0 rumdl check
 
 echo "# dot_vimrc, in the Vims that are installed, including vi without +eval"

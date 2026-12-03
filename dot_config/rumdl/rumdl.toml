@@ -1,5 +1,4 @@
-# rumdl's settings for Markdown in a project without its own: a .rumdl.toml, [tool.rumdl] in pyproject.toml, or a
-# markdownlint config. Neovim lints and formats Markdown with rumdl.
+# For Markdown in projects without rumdl settings of their own
 
 [global]
 # Most projects' Markdown doesn't wrap at rumdl's 80 columns
