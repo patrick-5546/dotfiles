@@ -1,8 +1,8 @@
 # The desktop apps that chezmoi installs on macOS and Windows, if you answer yes
-# to its prompt, skipping the ones that are already installed. Each app has a
-# Homebrew formula or cask, or a Mac App Store ID, for macOS, and a winget ID
-# or Microsoft Store ID for Windows. Leave them out for an OS that the app
-# isn't on. Find more with `brew search`, `mas search` and `winget search`.
+# to its prompt. Each app has a Homebrew formula or cask, or a Mac App Store ID,
+# for macOS, and a winget ID or Microsoft Store ID for Windows. Leave them out
+# for an OS that the app isn't on. Find more with `brew search`, `mas search`
+# and `winget search`.
 desktopApps = [
     # Bitwarden's Safari extension only comes with its Mac App Store app
     { name = "Bitwarden", mas = 1352778147, winget = "Bitwarden.Bitwarden" },
