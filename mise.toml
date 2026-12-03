@@ -17,5 +17,6 @@ lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
 # .github/lint.sh also needs chezmoi, which the README installs, and zsh
 powershell-core = "latest"
 python = "latest"  # 3.11 or later, for tomllib
+rumdl = "latest"
 shellcheck = "latest"
 yq = "latest"

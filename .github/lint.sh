@@ -2,9 +2,9 @@
 # Renders the chezmoi templates for each OS, answering yes and then no to the
 # prompts, and checks them along with the files that aren't templates: shell
 # scripts with shellcheck, zsh files with zsh -n, PowerShell with its parser,
-# TOML, YAML and git config syntax, and that dot_vimrc loads in vim and vim.tiny
-# (vi without +eval) without errors. Needs chezmoi, zsh, and the tools in
-# mise.toml.
+# TOML, YAML and git config syntax, Markdown with rumdl, and that dot_vimrc
+# loads in vim and vim.tiny (vi without +eval) without errors. Needs chezmoi,
+# zsh, and the tools in mise.toml.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -73,6 +73,9 @@ done
 for file in $(git ls-files '*.toml' '*.lock' ':!:.chezmoiexternal.toml'); do
     toml "$file"
 done
+
+echo "# Markdown, with .rumdl.toml's settings"
+git ls-files -z '*.md' | xargs -0 rumdl check
 
 echo "# dot_vimrc, in the Vims that are installed, including vi without +eval"
 for vim in vim vim.tiny; do
