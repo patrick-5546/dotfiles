@@ -52,7 +52,6 @@ source $HOME/.config/zsh/functions.zsh
 # vi mode
 bindkey -v
 export KEYTIMEOUT=10
-bindkey "^R" history-incremental-search-backward
 bindkey '^[[3~' delete-char
 
 # Use vim keys in tab complete menu:
