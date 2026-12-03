@@ -20,3 +20,6 @@
 .config/nvim/lua/plugins/nvim-lspconfig.lua
 .config/nvim/lua/plugins/nvim-treesitter.lua
 .config/nvim/lua/plugins/vim-tmux-navigator.lua
+
+# IdeaVim's config, which nothing uses anymore
+.ideavimrc
