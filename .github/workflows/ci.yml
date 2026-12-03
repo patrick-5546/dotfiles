@@ -27,10 +27,11 @@ jobs:
           persist-credentials: false
       # The tools in mise.toml, at the versions in mise.lock
       - uses: jdx/mise-action@v5
-      - name: Install zsh and chezmoi
+      - name: Install zsh, Vim and chezmoi
         run: |
           sudo apt-get update
-          sudo apt-get install -y zsh
+          # vim-tiny is vi on minimal installs, which dot_vimrc must load in too
+          sudo apt-get install -y zsh vim vim-tiny
           sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
           echo "$HOME/.local/bin" >>"$GITHUB_PATH"
       - run: .github/lint.sh
