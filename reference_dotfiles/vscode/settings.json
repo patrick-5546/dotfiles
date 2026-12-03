@@ -19,6 +19,7 @@
     "editor.suggestSelection": "first",
     "[plaintext]": {"editor.wordBasedSuggestions": false},
     "[javascript]": {"editor.fontLigatures": true},
+    "[markdown]": {"editor.defaultFormatter": "rvben.rumdl"},  // as in Neovim, with each project's rumdl settings
 
     // Terminal
     "terminal.integrated.allowChords": false,
@@ -147,7 +148,4 @@
     "explorer.confirmDragAndDrop": false,
     "githubPullRequests.fileListLayout": "tree",
     "cSpell.enabled": false,  // enable in workspace settings
-    "markdownlint.ignore": [
-        ".github/ISSUE_TEMPLATE/**"
-    ],
 }
