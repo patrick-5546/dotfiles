@@ -32,8 +32,7 @@ The files I think are most notable are listed below:
 - CI: lints the templates for each OS, the Markdown and the workflow, and checks that the Vim configuration loads in
   Vim and vi, then installs the dotfiles on fresh Ubuntu, macOS and Windows machines and checks that Neovim is ready to
   use: [`.github/workflows/ci.yml`](./.github/workflows/ci.yml). Run the lint locally with `.github/lint.sh`, after
-  `mise trust` and `mise install` for the tools in [`mise.toml`](./mise.toml); `GH_TOKEN=$(gh auth token)` also runs
-  zizmor's online audits. Dependabot updates the workflow's actions weekly, once a release is a week old
+  `mise trust` and `mise install` for the tools in [`mise.toml`](./mise.toml)
 - Configuration files for software that is not managed with chezmoi: [`reference_dotfiles`](./reference_dotfiles)
 
 ## Installation
