@@ -47,20 +47,20 @@ The files I think are most notable are listed below:
     - Windows: PowerShell 7, which the profile and chezmoi's scripts run in, and Git, which chezmoi, Neovim and yazi
       use. Install them with winget:
 
-      ```powershell
+      ```text
       winget install --exact --id Microsoft.PowerShell --source winget
       winget install --exact --id Git.Git --source winget
       ```
 
 2. Install chezmoi in `~/.local/bin`, pulling and applying the latest changes. On Ubuntu and macOS:
 
-    ```sh
+    ```text
     sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin" init --apply patrick-5546
     ```
 
    On Windows, in a new PowerShell 7 terminal:
 
-    ```powershell
+    ```text
     iex "&{$(irm 'https://get.chezmoi.io/ps1')} -b '~/.local/bin' -- init --apply patrick-5546"
     ```
 
@@ -82,7 +82,7 @@ The files I think are most notable are listed below:
     - On Windows, if Documents is in OneDrive, PowerShell looks for its profile there instead of in `~\Documents`,
       where chezmoi puts it. Add a profile there that loads chezmoi's:
 
-      ```powershell
+      ```text
       New-Item -Force $PROFILE -Value '. "$HOME\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"'
       ```
 
@@ -90,7 +90,7 @@ The files I think are most notable are listed below:
 
 3. Keep everything up to date
 
-    ```sh
+    ```text
     chezmoi update                 # pull and apply the latest changes
     mise upgrade                   # upgrade the tools, which updates mise.lock
     chezmoi re-add ~/.config/mise  # save mise.lock, then commit and push it
