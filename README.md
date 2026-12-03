@@ -19,7 +19,7 @@ The files I think are most notable are listed below:
   - Copy it to machines without the dotfiles with
     `curl -fsSL https://raw.githubusercontent.com/patrick-5546/dotfiles/main/dot_vimrc -o ~/.vimrc`
 - Tmux configuration: [`dot_tmux.conf`](./dot_tmux.conf)
-  - Integrated with neovim and vim: uses same theme, seamless navigation between tmux and their splits
+  - Integrated with Neovim and Vim: uses the same theme, seamless navigation between tmux and their splits
   - Plugins are installed with [tpm](https://github.com/tmux-plugins/tpm) whenever the configuration changes
 - Installation scripts: improve and standardize the CLI across operating systems. chezmoi reruns each one only when
   it changes
@@ -30,9 +30,9 @@ The files I think are most notable are listed below:
 - Encryption: files with sensitive information are
   [encrypted](https://www.chezmoi.io/user-guide/frequently-asked-questions/encryption/) with age
 - CI: lints the templates for each OS, the Markdown and the workflow, and checks that the Vim configuration loads in
-  Vim and vi, then installs the dotfiles on fresh Ubuntu, macOS and Windows machines and checks that Neovim is ready to
-  use: [`.github/workflows/ci.yml`](./.github/workflows/ci.yml). Run the lint locally with `.github/lint.sh`, after
-  `mise trust` and `mise install` for the tools in [`mise.toml`](./mise.toml)
+  Vim and vi. It also installs the dotfiles on fresh Ubuntu, macOS and Windows machines and checks that Neovim is
+  ready to use: [`.github/workflows/ci.yml`](./.github/workflows/ci.yml). Run the lint locally with `.github/lint.sh`,
+  after `mise trust` and `mise install` for the tools in [`mise.toml`](./mise.toml)
 - Configuration files for software that is not managed with chezmoi: [`reference_dotfiles`](./reference_dotfiles)
 
 ## Installation
