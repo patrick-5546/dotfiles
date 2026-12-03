@@ -1,13 +1,3 @@
-# rumdl's settings for this repo's Markdown, which .github/lint.sh checks and Neovim lints and formats with
-
 [MD013]
 # As stylua.toml's column_width
 line-length = 120
-
-[MD007]
-# Four spaces, as in the notes site, where Python Markdown needs them
-indent = 4
-
-[MD076]
-# A list item's code block needs a blank line before it, which leaves the list's other items tight
-allow-loose-continuation = true
