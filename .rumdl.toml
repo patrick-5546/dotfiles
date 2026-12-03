@@ -1,0 +1,3 @@
+[MD013]
+# As stylua.toml's column_width
+line-length = 120

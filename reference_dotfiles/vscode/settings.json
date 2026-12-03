@@ -147,7 +147,4 @@
     "explorer.confirmDragAndDrop": false,
     "githubPullRequests.fileListLayout": "tree",
     "cSpell.enabled": false,  // enable in workspace settings
-    "markdownlint.ignore": [
-        ".github/ISSUE_TEMPLATE/**"
-    ],
 }
