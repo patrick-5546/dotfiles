@@ -50,6 +50,8 @@ source $HOME/.config/zsh/functions.zsh
 # vi mode
 bindkey -v
 export KEYTIMEOUT=10
+# Ctrl-R searches history even without fzf and atuin, which rebind it
+bindkey "^R" history-incremental-search-backward
 bindkey '^[[3~' delete-char
 
 # Use vim keys in tab complete menu:
