@@ -1,10 +1,8 @@
 " Vim configuration that mirrors my Neovim configuration (dot_config/nvim, based on LazyVim) as far
 " as plain Vim allows. It needs no plugins and downloads nothing, so it can be copied by itself to
-" machines without the dotfiles:
+" machines without the dotfiles.
 "
-"   curl -fsSL https://raw.githubusercontent.com/patrick-5546/dotfiles/main/dot_vimrc -o ~/.vimrc
-"
-" Any Vim from 7.4 to 9.2 loads it without errors, including the vi of minimal installs (vim.tiny
+" Any Vim from 7.4 on loads it without errors, including the vi of minimal installs (vim.tiny
 " and vim-minimal), which lacks +eval, so it can't run :let, :if expressions or functions:
 " - This first part only sets options and mappings, which work without +eval. Mappings use <Space>
 "   rather than <leader>, which can only be set with :let
