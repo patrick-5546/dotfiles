@@ -23,3 +23,7 @@
 
 # IdeaVim's config, which nothing uses anymore
 .ideavimrc
+
+# Vim's copy of vim-tmux-navigator, which .vimrc replaces with its own tmux
+# navigation. Neovim installs its own copy with lazy.nvim
+.vim/pack/plugins/start/vim-tmux-navigator

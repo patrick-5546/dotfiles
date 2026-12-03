@@ -1,8 +1,4 @@
 {{ if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") -}}
-[".vim/pack/plugins/start/vim-tmux-navigator"]
-    type = "git-repo"
-    url = "https://github.com/christoomey/vim-tmux-navigator.git"
-    refreshPeriod = "168h"
 [".local/share/zsh-syntax-highlighting"]
     type = "git-repo"
     url = "https://github.com/zsh-users/zsh-syntax-highlighting.git"

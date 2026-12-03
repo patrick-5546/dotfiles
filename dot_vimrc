@@ -1,552 +1,990 @@
-" basic.vim - the ultimate vimrc, basic version
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Maintainer:
-"       Amir Salihefendic — @amix3k
+" Vim configuration that mirrors my Neovim configuration (dot_config/nvim, based on LazyVim) as far
+" as plain Vim allows. It needs no plugins and downloads nothing, so it can be copied by itself to
+" machines without the dotfiles:
 "
-" Awesome_version:
-"       Get this config, nice color schemes and lots of plugins!
+"   curl -fsSL https://raw.githubusercontent.com/patrick-5546/dotfiles/main/dot_vimrc -o ~/.vimrc
 "
-"       Install the awesome version from:
-"
-"           https://github.com/amix/vimrc
-"
-" Sections:
-"    -> General
-"    -> VIM user interface
-"    -> Colors and Fonts
-"    -> Files and backups
-"    -> Text, tab and indent related
-"    -> Visual mode related
-"    -> Moving around, tabs and buffers
-"    -> Status line
-"    -> Editing mappings
-"    -> vimgrep searching and cope displaying
-"    -> Spell checking
-"    -> Misc
-"    -> Helper functions
-"
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => General
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Sets how many lines of history VIM has to remember
-set history=500
-
-" Enable filetype plugins
-filetype plugin on
-filetype indent on
-
-" Set to auto read when a file is changed from the outside
-set autoread
-au FocusGained,BufEnter * checktime
-
-" With a map leader it's possible to do extra key combinations
-" like <leader>w saves the current file
-let mapleader=" "
-
-" Fast saving
-"comment out, not part of LazyVim
-"nmap <leader>w :w<cr>
-
-" :W sudo saves the file
-" (useful for handling the permission-denied error)
-command! W execute 'w !sudo tee % > /dev/null' <bar> edit!
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => VIM user interface
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Set 7 lines to the cursor - when moving vertically using j/k
-set so=7
-
-" Avoid garbled characters in Chinese language windows OS
-let $LANG='en'
-set langmenu=en
-source $VIMRUNTIME/delmenu.vim
-source $VIMRUNTIME/menu.vim
-
-" Turn on the Wild menu
-set wildmenu
-
-" Ignore compiled files
-set wildignore=*.o,*~,*.pyc
-if has("win16") || has("win32")
-    set wildignore+=.git\*,.hg\*,.svn\*
-else
-    set wildignore+=*/.git/*,*/.hg/*,*/.svn/*,*/.DS_Store
-endif
-
-" Always show current position
-set ruler
-
-" " Height of the command bar
-" set cmdheight=1
-set cmdheight=2  " To avoid many cases of having to press <Enter> to continue
-
-" A buffer becomes hidden when it is abandoned
-set hid
-
-" Configure backspace so it acts as it should act
-set backspace=eol,start,indent
-set whichwrap+=<,>,h,l
-
-" Ignore case when searching
-set ignorecase
-
-" When searching try to be smart about cases
-set smartcase
-
-" Highlight search results
-set hlsearch
-
-" Makes search act like search in modern browsers
-set incsearch
-
-" Don't redraw while executing macros (good performance config)
-"set lazyredraw
-
-" For regular expressions turn magic on
-set magic
-
-" Show matching brackets when text indicator is over them
-set showmatch
-
-" How many tenths of a second to blink when matching brackets
-set mat=2
-
-" No annoying sound on errors
-" set noerrorbells
-" set novisualbell
-set visualbell  " Use visual bell instead of beeping when doing something wrong
-set t_vb=
-set tm=500
-
-" Properly disable sound on errors on MacVim
-if has("gui_macvim")
-    autocmd GUIEnter * set vb t_vb=
-endif
-
-" Add a bit extra margin to the left
-" set foldcolumn=1
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Colors and Fonts
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Enable syntax highlighting
-syntax enable
-
-" Enable 256 colors palette in Gnome Terminal
-if $COLORTERM == 'gnome-terminal'
-    set t_Co=256
-endif
-
-"try
-"    colorscheme desert
-"catch
-"endtry
-
-set background=dark
-
-" Set extra options when running in GUI mode
-if has("gui_running")
-    set guioptions-=T
-    set guioptions-=e
-    set t_Co=256
-    set guitablabel=%M\ %t
-endif
-
-" Set utf8 as standard encoding and en_US as the standard language
-set encoding=utf8
-
-" Use Unix as the standard file type
-set ffs=unix,dos,mac
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Files, backups and undo
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Turn backup off, since most stuff is in SVN, git etc. anyway...
-set nobackup
-set nowb
-set noswapfile
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Text, tab and indent related
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Use spaces instead of tabs
-set expandtab
-
-" Be smart when using tabs ;)
-set smarttab
-
-" 1 tab == 4 spaces
-set shiftwidth=4
-set tabstop=4
-
-" Linebreak on 500 characters
-set lbr
-set tw=500
-
-set ai "Auto indent
-set wrap "Wrap lines
-
-
-""""""""""""""""""""""""""""""
-" => Visual mode related
-""""""""""""""""""""""""""""""
-" Visual mode pressing * or # searches for the current selection
-" Super useful! From an idea by Michael Naumann
-vnoremap <silent> * :<C-u>call VisualSelection('', '')<CR>/<C-R>=@/<CR><CR>
-vnoremap <silent> # :<C-u>call VisualSelection('', '')<CR>?<C-R>=@/<CR><CR>
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Moving around, tabs, windows and buffers
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" " Map <Space> to / (search) and Ctrl-<Space> to ? (backwards search)
-" map <space> /
-" map <C-space> ?
-
-" Disable highlight when <leader><cr> is pressed
-"comment out, not part of LazyVim
-"map <silent> <leader><cr> :noh<cr>
-
-" " Smart way to move between windows
-map <C-j> <C-W>j
-map <C-k> <C-W>k
-map <C-h> <C-W>h
-map <C-l> <C-W>l
-
-" Close the current buffer
-map <leader>bd :Bclose<cr>:tabclose<cr>gT
-
-" Close all the buffers
-map <leader>ba :bufdo bd<cr>
-
-map <leader>l :bnext<cr>
-map <leader>h :bprevious<cr>
-
-" Useful mappings for managing tabs
-map <leader>tn :tabnew<cr>
-map <leader>to :tabonly<cr>
-map <leader>tc :tabclose<cr>
-map <leader>tm :tabmove
-map <leader>t<leader> :tabnext
-
-" Let 'tl' toggle between this and the last accessed tab
-let g:lasttab = 1
-nmap <Leader>tl :exe "tabn ".g:lasttab<CR>
-au TabLeave * let g:lasttab = tabpagenr()
-
-
-" Opens a new tab with the current buffer's path
-" Super useful when editing files in the same directory
-map <leader>te :tabedit <C-r>=expand("%:p:h")<cr>/
-
-" Switch CWD to the directory of the open buffer
-map <leader>cd :cd %:p:h<cr>:pwd<cr>
-
-" Specify the behavior when switching between buffers
-try
-  set switchbuf=useopen,usetab,newtab
-  set stal=2
-catch
-endtry
-
-" Return to last edit position when opening files (You want this!)
-au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
-
-
-""""""""""""""""""""""""""""""
-" => Status line
-""""""""""""""""""""""""""""""   
-" Always show the status line
-set laststatus=2
-
-" Format the status line
-set statusline=\ %{HasPaste()}%F%m%r%h\ %w\ \ CWD:\ %r%{getcwd()}%h\ \ \ Line:\ %l\ \ Column:\ %c
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Editing mappings
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Remap VIM 0 to first non-blank character
-" map 0 ^
-
-" Move a line of text using ALT+[jk] or Command+[jk] on mac
-nmap <M-j> mz:m+<cr>`z
-nmap <M-k> mz:m-2<cr>`z
-vmap <M-j> :m'>+<cr>`<my`>mzgv`yo`z
-vmap <M-k> :m'<-2<cr>`>my`<mzgv`yo`z
-
-if has("mac") || has("macunix")
-  nmap <D-j> <M-j>
-  nmap <D-k> <M-k>
-  vmap <D-j> <M-j>
-  vmap <D-k> <M-k>
-endif
-
-" Delete trailing white space on save, useful for some filetypes ;)
-fun! CleanExtraSpaces()
-    let save_cursor = getpos(".")
-    let old_query = getreg('/')
-    silent! %s/\s\+$//e
-    call setpos('.', save_cursor)
-    call setreg('/', old_query)
-endfun
-
-if has("autocmd")
-    autocmd BufWritePre *.txt,*.js,*.py,*.wiki,*.sh,*.coffee :call CleanExtraSpaces()
-endif
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Spell checking
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Pressing ,ss will toggle and untoggle spell checking
-map <leader>ss :setlocal spell!<cr>
-
-" Shortcuts using <leader>
-map <leader>sn ]s
-map <leader>sp [s
-map <leader>sa zg
-map <leader>s? z=
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Misc
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Remove the Windows ^M - when the encodings gets messed up
-noremap <Leader>m mmHmt:%s/<C-V><cr>//ge<cr>'tzt'm
-
-" " Quickly open a buffer for scribble
-" map <leader>q :e ~/buffer<cr>
-
-" " Quickly open a markdown buffer for scribble
-" map <leader>x :e ~/buffer.md<cr>
-
-" Toggle paste mode on and off
-map <leader>pp :setlocal paste!<cr>
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Helper functions
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Returns true if paste mode is enabled
-function! HasPaste()
-    if &paste
-        return 'PASTE MODE  '
-    endif
-    return ''
-endfunction
-
-" Don't close window, when deleting a buffer
-command! Bclose call <SID>BufcloseCloseIt()
-function! <SID>BufcloseCloseIt()
-    let l:currentBufNum = bufnr("%")
-    let l:alternateBufNum = bufnr("#")
-
-    if buflisted(l:alternateBufNum)
-        buffer #
-    else
-        bnext
-    endif
-
-    if bufnr("%") == l:currentBufNum
-        new
-    endif
-
-    if buflisted(l:currentBufNum)
-        execute("bdelete! ".l:currentBufNum)
-    endif
-endfunction
-
-function! CmdLine(str)
-    call feedkeys(":" . a:str)
-endfunction
-
-function! VisualSelection(direction, extra_filter) range
-    let l:saved_reg = @"
-    execute "normal! vgvy"
-
-    let l:pattern = escape(@", "\\/.*'$^~[]")
-    let l:pattern = substitute(l:pattern, "\n$", "", "")
-
-    if a:direction == 'gv'
-        call CmdLine("Ack '" . l:pattern . "' " )
-    elseif a:direction == 'replace'
-        call CmdLine("%s" . '/'. l:pattern . '/')
-    endif
-
-    let @/ = l:pattern
-    let @" = l:saved_reg
-endfunction
-
-
-
-" Additional settings from https://github.com/tylerlum/vim_configuration
-
-" URL: http://vim.wikia.com/wiki/Example_vimrc
-" Authors: http://vim.wikia.com/wiki/Vim_on_Freenode
-" Description: A minimal, but feature rich, example .vimrc. If you are a
-"              newbie, basing your first .vimrc on this file is a good choice.
-"              If you're a more advanced user, building your own .vimrc based
-"              on this file is still a good idea.
-
-"------------------------------------------------------------
-" Features {{{1
-"
-" These options and commands enable some very useful features in Vim, that
-" no user should have to live without.
-
-" Set 'nocompatible' to ward off unexpected things that your distro might
-" have made, as well as sanely reset options when re-sourcing .vimrc
+" Any Vim from 7.4 to 9.2 loads it without errors, including the vi of minimal installs (vim.tiny
+" and vim-minimal), which lacks +eval, so it can't run :let, :if expressions or functions:
+" - This first part only sets options and mappings, which work without +eval. Mappings use <Space>
+"   rather than <leader>, which can only be set with :let
+" - The rest is in the `if 1` block at the end, which Vim skips without +eval (:help
+"   no-eval-feature). It checks that newer features exist before it uses them
+
+" First, since it resets other options
 set nocompatible
+silent! set encoding=utf-8
 
 
-"------------------------------------------------------------
-" Must have options {{{1
-"
-" These are highly recommended options.
+" Options: LazyVim's (lazyvim/config/options.lua), Neovim's defaults, and dot_config/nvim's
 
-" Show partial commands in the last line of the screen
-set showcmd
+set autowrite confirm hidden autoread
+set backspace=indent,eol,start
+set history=10000 undolevels=10000
+set noswapfile
+set updatetime=200
+set ignorecase smartcase hlsearch incsearch
+set expandtab shiftwidth=2 tabstop=2 shiftround smarttab autoindent smartindent
+set number relativenumber cursorline
+set list listchars=tab:>\ ,trail:-,nbsp:+
+set nowrap linebreak
+set scrolloff=4 sidescrolloff=8 sidescroll=1
+set display=lastline
+set laststatus=2 ruler showcmd
+set conceallevel=2
+set splitbelow splitright winminwidth=5
+set virtualedit=block
+set nostartofline nojoinspaces
+set tabpagemax=50
+set wildmenu wildmode=longest:full,full
+set completeopt=menu,menuone pumheight=10
+set complete-=i
+set formatoptions=jcroqlnt
+set path=.,,
+set spelllang=en
+set fileformats=unix,dos
+set shortmess=ltToOWI
+" Never time out on mappings, so that Vim waits after Space like which-key does, but quickly time
+" out on the key codes that terminals send
+set notimeout ttimeout ttimeoutlen=50
+" Newer options and values, and ones that the smallest builds lack, which those Vims skip
+silent! set mouse=a
+silent! set foldmethod=indent
+silent! set foldlevel=99
+silent! set belloff=all
+silent! set completeopt+=noselect
+silent! set nrformats=bin,hex
+silent! set shortmess+=c
+silent! set shortmess+=C
+silent! set shortmess+=F
+silent! set smoothscroll
+silent! set splitkeep=screen
+silent! set switchbuf=uselast
+silent! set wildoptions=pum
 
 
-"------------------------------------------------------------
-" Usability options {{{1
-"
-" These are options that users frequently set in their .vimrc. Some of them
-" change Vim's behaviour in ways which deviate from the true Vi way, but
-" which are considered to add usability. Which, if any, of these options to
-" use is very much a personal preference, but they are harmless.
+" Keymaps
 
-" When opening a new line and no filetype-specific indenting is enabled, keep
-" the same indent as the line you're currently on. Useful for READMEs, etc.
-set autoindent
+" Space starts most mappings, like LazyVim's leader key
+nnoremap <Space> <Nop>
+xnoremap <Space> <Nop>
 
-" Stop certain movements from always going to the first character of a line.
-" While this behaviour deviates from that of Vi, it does what most users
-" coming from other editors would expect.
-set nostartofline
-
-" Instead of failing a command because of unsaved changes, instead raise a
-" dialogue asking if you wish to save changed files.
-set confirm
-
-" Enable use of the mouse for all modes
-set mouse=a
-
-" Display line numbers on the left
-set number
-
-" Quickly time out on keycodes, but never time out on mappings
-set notimeout ttimeout ttimeoutlen=200
-
-
-"------------------------------------------------------------
-" Mappings {{{1
-"
-" Useful mappings
-
-" Map Y to act like D and C, i.e. to yank until EOL, rather than act as yy,
-" which is the default
-map Y y$
-
-"------------------------------------------------------------
-" Relative line numbers
-set relativenumber
-
-" Show $ sign at end of each line
-set list
-
-" esc in insert mode (Insert mode mappings will not work in VSCode, need to add to keybindings.json)
-"comment out, not part of LazyVim
-"inoremap jk <esc>
-
-" esc in command mode
-"comment out, not part of LazyVim
-"cnoremap jk <C-C>
-
-" Use clipboard as default register
-if system('uname -s') == "Linux\n"
-  set clipboard=unnamedplus
-else
-  set clipboard=unnamed
-endif
-
-" Shortcut to use blackhole register by default
+" From dot_config/nvim/lua/config/keymaps.lua: d, c, x and their capitals delete without copying.
+" With Space before them they cut, except for Space c and x in normal mode, which are LazyVim's
+" code and diagnostics groups
 nnoremap d "_d
-vnoremap d "_d
+xnoremap d "_d
 nnoremap D "_D
-vnoremap D "_D
+xnoremap D "_D
 nnoremap c "_c
-vnoremap c "_c
+xnoremap c "_c
 nnoremap C "_C
-vnoremap C "_C
+xnoremap C "_C
 nnoremap x "_x
-vnoremap x "_x
+xnoremap x "_x
 nnoremap X "_X
-vnoremap X "_X
-
-" Shortcut to use clipboard with <leader>
-nnoremap <leader>d d
-vnoremap <leader>d d
-nnoremap <leader>D D
-vnoremap <leader>D D
-nnoremap <leader>c c
-vnoremap <leader>c c
-nnoremap <leader>C C
-vnoremap <leader>C C
-nnoremap <leader>x x
-vnoremap <leader>x x
-nnoremap <leader>X X
-vnoremap <leader>X X
-
-" Delete and paste in one click
-"comment out, not part of LazyVim
-"map R diwP
-
-" Save register to clipboard even after vim session is closed. Requires
-" install of xsel. Eg. `sudo apt-get install xsel`
-" autocmd VimLeave * call system("echo -n $'" . escape(getreg(), "'") . "' | xsel -ib")
-
-" Add blank lines with enter in command mode
-"comment out, not part of LazyVim
-"map <Enter> o<ESC>
-
-
-
-" personal configurations
-"
-" Use a line cursor within insert mode and a block cursor everywhere else.
-" Reference chart of values:
-"   Ps = 0  -> blinking block.
-"   Ps = 1  -> blinking block (default).
-"   Ps = 2  -> steady block.
-"   Ps = 3  -> blinking underline.
-"   Ps = 4  -> steady underline.
-"   Ps = 5  -> blinking bar (xterm).
-"   Ps = 6  -> steady bar (xterm).
-let &t_SI = "\e[6 q"
-let &t_EI = "\e[2 q"
-
-" LazyVim keybindings
-" https://www.lazyvim.org/keymaps
-" https://www.lazyvim.org/configuration/general#keymaps
-map <silent> <leader>ur :noh<cr>
-
-" Ctrl+backspace deletes entire word
+xnoremap X "_X
+nnoremap <Space>d d
+xnoremap <Space>d d
+nnoremap <Space>D D
+xnoremap <Space>D D
+xnoremap <Space>c c
+nnoremap <Space>C C
+xnoremap <Space>C C
+xnoremap <Space>x x
+nnoremap <Space>X X
+xnoremap <Space>X X
+" Ctrl+Backspace deletes the previous word. It arrives as Ctrl+H in tmux
 inoremap <C-H> <C-W>
+" y in visual mode leaves the cursor where it was
+xnoremap y ygv<Esc>
 
-" Center line after skipping
-nnoremap <C-d> <C-d>zz
-nnoremap <C-u> <C-u>zz
+" Neovim's defaults
+nnoremap Y y$
+nnoremap & :&&<CR>
+inoremap <C-U> <C-G>u<C-U>
+inoremap <C-W> <C-G>u<C-W>
+nnoremap <silent> [l :lprevious<CR>
+nnoremap <silent> ]l :lnext<CR>
 
-" So that cursor does not jump back to where you started selection
-vnoremap y ygv<Esc>
+" LazyVim's keymaps (lazyvim/config/keymaps.lua) that are plain commands
+" Windows. Ctrl+H, J, K, L and \ also move to tmux panes, below
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+nnoremap <C-\> <C-w>p
+nnoremap <silent> <C-Up> :resize +2<CR>
+nnoremap <silent> <C-Down> :resize -2<CR>
+nnoremap <silent> <C-Left> :vertical resize -2<CR>
+nnoremap <silent> <C-Right> :vertical resize +2<CR>
+nnoremap <Space>- <C-w>s
+nnoremap <Space><Bar> <C-w>v
+nnoremap <Space>wd <C-w>c
+" Buffers
+nnoremap <silent> <S-h> :bprevious<CR>
+nnoremap <silent> <S-l> :bnext<CR>
+nnoremap <silent> [b :bprevious<CR>
+nnoremap <silent> ]b :bnext<CR>
+nnoremap <silent> <Space>bb :edit #<CR>
+nnoremap <silent> <Space>` :edit #<CR>
+nnoremap <silent> <Space>bD :bdelete<CR>
+" Tabs
+nnoremap <silent> <Space><Tab>l :tablast<CR>
+nnoremap <silent> <Space><Tab>o :tabonly<CR>
+nnoremap <silent> <Space><Tab>f :tabfirst<CR>
+nnoremap <silent> <Space><Tab><Tab> :tabnew<CR>
+nnoremap <silent> <Space><Tab>] :tabnext<CR>
+nnoremap <silent> <Space><Tab>d :tabclose<CR>
+nnoremap <silent> <Space><Tab>[ :tabprevious<CR>
+" Editing
+inoremap , ,<C-g>u
+inoremap . .<C-g>u
+inoremap ; ;<C-g>u
+nnoremap <silent> <C-s> :write<CR>
+inoremap <silent> <C-s> <Esc>:write<CR>
+xnoremap <silent> <C-s> <Esc>:write<CR>
+xnoremap < <gv
+xnoremap > >gv
+nnoremap <silent> <Space>K :normal! K<CR>
+nnoremap <silent> <Space>fn :enew<CR>
+nnoremap <silent> <Space>qq :qall<CR>
+nnoremap <silent> [q :cprevious<CR>
+nnoremap <silent> ]q :cnext<CR>
+nnoremap <silent> <Space>xq :copen<CR>
+nnoremap <silent> <Space>xl :lopen<CR>
+" Toggles
+nnoremap <silent> <Space>us :setlocal spell!<CR>
+nnoremap <silent> <Space>uw :setlocal wrap!<CR>
+nnoremap <silent> <Space>uL :setlocal relativenumber!<CR>
+nnoremap <silent> <Space>ul :setlocal number! relativenumber!<CR>
+nnoremap <silent> <Space>ur :nohlsearch<Bar>silent! diffupdate<CR><C-l>
+
+" Vim's own lists in place of LazyVim's pickers
+nnoremap <Space>: q:
+nnoremap <Space>sc q:
+nnoremap <silent> <Space>fc :edit $MYVIMRC<CR>
+nnoremap <silent> <Space>s" :registers<CR>
+nnoremap <silent> <Space>sa :autocmd<CR>
+nnoremap <silent> <Space>sC :command<CR>
+nnoremap <Space>sh :help<Space>
+nnoremap <silent> <Space>sH :highlight<CR>
+nnoremap <silent> <Space>sj :jumps<CR>
+nnoremap <silent> <Space>sk :map<CR>
+nnoremap <silent> <Space>sm :marks<CR>
+nnoremap <silent> <Space>sq :copen<CR>
+nnoremap <silent> <Space>sl :lopen<CR>
+nnoremap <Space>uC :colorscheme<Space>
+
+
+" Everything below needs +eval, so vi skips it
+if 1
+  scriptencoding utf-8
+
+  augroup vimrc
+    autocmd!
+  augroup END
+
+  filetype plugin indent on
+  if has('syntax') && !exists('g:syntax_on')
+    syntax enable
+  endif
+
+  " Vim's packages for what Neovim has built in or LazyVim adds: gc to comment, a highlight on
+  " yanked text, .editorconfig files and % on matching keywords
+  let g:hlyank_duration = 150
+  silent! packadd! comment
+  silent! packadd! hlyank
+  silent! packadd! editorconfig
+  silent! packadd! matchit
+  if !empty(globpath(&packpath, 'pack/dist/opt/comment'))
+    nnoremap <silent> gco o<Esc>V"_cx<Esc>:normal gcc<CR>fxa<BS>
+    nnoremap <silent> gcO O<Esc>V"_cx<Esc>:normal gcc<CR>fxa<BS>
+  endif
+
+  " The undo history persists, in a folder of its own like Neovim's
+  if has('persistent_undo')
+    let s:undo_dir = (empty($XDG_STATE_HOME) ? $HOME . '/.local/state' : $XDG_STATE_HOME)
+          \ . '/vim/undo'
+    if !isdirectory(s:undo_dir)
+      silent! call mkdir(s:undo_dir, 'p', 0700)
+    endif
+    if isdirectory(s:undo_dir)
+      let &undodir = s:undo_dir
+      set undofile
+    endif
+  endif
+
+  " The system clipboard, but not over SSH, like LazyVim. There, and when Vim has no clipboard,
+  " yanks reach the terminal's clipboard with OSC 52 instead, below
+  if has('clipboard')
+    if empty($SSH_CONNECTION)
+      let &clipboard = has('unnamedplus') ? 'unnamedplus' : 'unnamed'
+    else
+      " Don't connect to an X server forwarded over SSH, which slows down startup
+      set clipboard=exclude:.*
+    endif
+  endif
+
+  if !has('gui_running')
+    " A bar cursor in insert mode and an underline in replace mode, like Neovim's
+    let &t_SI = "\<Esc>[6 q"
+    let &t_EI = "\<Esc>[2 q"
+    if exists('&t_SR')
+      let &t_SR = "\<Esc>[4 q"
+    endif
+    if has('mouse_sgr')
+      set ttymouse=sgr
+    endif
+    " Alt+J and Alt+K arrive as Esc and the key
+    for s:key in ['j', 'k']
+      execute 'set <M-' . s:key . ">=\<Esc>" . s:key
+    endfor
+    " tmux reports focus changes, which reload files changed outside Vim, but Vim only asks
+    " xterm-like terminals for them
+    if !empty($TMUX) && exists('&t_fe') && empty(&t_fe)
+      let &t_fe = "\<Esc>[?1004h"
+      let &t_fd = "\<Esc>[?1004l"
+      execute "set <FocusGained>=\<Esc>[I"
+      execute "set <FocusLost>=\<Esc>[O"
+    endif
+  endif
+
+
+  " Keymaps that need expressions or functions
+
+  " Up and down move by screen line, unless there's a count
+  nnoremap <expr> j v:count ? 'j' : 'gj'
+  xnoremap <expr> j v:count ? 'j' : 'gj'
+  nnoremap <expr> <Down> v:count ? 'j' : 'gj'
+  xnoremap <expr> <Down> v:count ? 'j' : 'gj'
+  nnoremap <expr> k v:count ? 'k' : 'gk'
+  xnoremap <expr> k v:count ? 'k' : 'gk'
+  nnoremap <expr> <Up> v:count ? 'k' : 'gk'
+  xnoremap <expr> <Up> v:count ? 'k' : 'gk'
+
+  " n always searches forward and N backward, and they open folds
+  nnoremap <expr> n 'Nn'[v:searchforward] . 'zv'
+  xnoremap <expr> n 'Nn'[v:searchforward]
+  onoremap <expr> n 'Nn'[v:searchforward]
+  nnoremap <expr> N 'nN'[v:searchforward] . 'zv'
+  xnoremap <expr> N 'nN'[v:searchforward]
+  onoremap <expr> N 'nN'[v:searchforward]
+
+  " * and # in visual mode search for the selection, like Neovim's
+  function! s:search_selection() abort
+    if exists('*getregion')
+      let l:lines = getregion(getpos("'<"), getpos("'>"), {'type': visualmode()})
+    else
+      " Yank it to a spare register, and not to the clipboard
+      let [l:clipboard, l:saved, l:type] = [&clipboard, getreg('z'), getregtype('z')]
+      set clipboard=
+      normal! gv"zy
+      let l:lines = split(@z, "\n")
+      call setreg('z', l:saved, l:type)
+      let &clipboard = l:clipboard
+    endif
+    let @/ = '\V' . join(map(l:lines, 'escape(v:val, "\\")'), '\n')
+    call histadd('/', @/)
+  endfunction
+  xnoremap <silent> * :<C-u>call <SID>search_selection()<CR>/<CR>
+  xnoremap <silent> # :<C-u>call <SID>search_selection()<CR>?<CR>
+
+  " Q replays the last recorded macro, like Neovim's. q notes the register when it stops recording
+  if exists('*reg_recording')
+    function! s:record() abort
+      if reg_recording() !=# ''
+        let s:last_recorded = reg_recording()
+      endif
+      return 'q'
+    endfunction
+    function! s:replay() abort
+      return '@' . get(s:, 'last_recorded', '@')
+    endfunction
+    nnoremap <expr> q <SID>record()
+    nnoremap <expr> Q <SID>replay()
+  else
+    " Not Ex mode, which Neovim's Q doesn't enter
+    nnoremap Q @@
+  endif
+
+  " Alt+J and Alt+K move lines, like LazyVim's
+  nnoremap <silent> <M-j> :<C-u>execute 'move .+' . v:count1<CR>==
+  nnoremap <silent> <M-k> :<C-u>execute 'move .-' . (v:count1 + 1)<CR>==
+  inoremap <silent> <M-j> <Esc>:move .+1<CR>==gi
+  inoremap <silent> <M-k> <Esc>:move .-2<CR>==gi
+  xnoremap <silent> <M-j> :<C-u>execute "'<,'>move '>+" . v:count1<CR>gv=gv
+  xnoremap <silent> <M-k> :<C-u>execute "'<,'>move '<-" . (v:count1 + 1)<CR>gv=gv
+
+  " Ctrl+Backspace, in terminals that report it as such
+  inoremap <C-BS> <C-W>
+
+  function! s:listed_buffers() abort
+    return filter(range(1, bufnr('$')), 'buflisted(v:val)')
+  endfunction
+
+  " Deletes a buffer without closing its windows, which show another buffer instead, like
+  " Snacks.bufdelete
+  function! s:bufdelete(buf) abort
+    if getbufvar(a:buf, '&modified')
+      let l:choice = confirm(printf('Save changes to "%s"?', fnamemodify(bufname(a:buf), ':~:.')),
+            \ "&Yes\n&No\n&Cancel")
+      if l:choice == 1
+        execute 'buffer' a:buf
+        write
+      elseif l:choice != 2
+        return
+      endif
+    endif
+    if exists('*win_findbuf')
+      let l:current = win_getid()
+      for l:win in win_findbuf(a:buf)
+        call win_gotoid(l:win)
+        if buflisted(bufnr('#')) && bufnr('#') != a:buf
+          buffer #
+        else
+          bprevious
+        endif
+        if bufnr('%') == a:buf
+          enew
+        endif
+      endfor
+      call win_gotoid(l:current)
+    endif
+    if bufexists(a:buf)
+      execute 'bdelete!' a:buf
+    endif
+  endfunction
+
+  " Deletes the other buffers for which the condition is true
+  function! s:bufdelete_others(condition) abort
+    let l:current = bufnr('%')
+    for l:buf in s:listed_buffers()
+      if l:buf != l:current && eval(a:condition)
+        call s:bufdelete(l:buf)
+      endif
+    endfor
+  endfunction
+
+  nnoremap <silent> <Space>bd :call <SID>bufdelete(bufnr('%'))<CR>
+  nnoremap <silent> <Space>bo :call <SID>bufdelete_others('1')<CR>
+  nnoremap <silent> <Space>bl :call <SID>bufdelete_others('l:buf < l:current')<CR>
+  nnoremap <silent> <Space>br :call <SID>bufdelete_others('l:buf > l:current')<CR>
+
+  " Opens or closes the quickfix list (c) or the location list (l), like LazyVim's toggles
+  function! s:toggle_list(prefix) abort
+    try
+      let l:winid = a:prefix ==# 'c' ? getqflist({'winid': 0}).winid
+            \ : getloclist(0, {'winid': 0}).winid
+    catch
+      let l:winid = 0
+    endtry
+    try
+      execute a:prefix . (l:winid ? 'close' : 'open')
+    catch
+      echohl ErrorMsg
+      echomsg v:exception
+      echohl None
+    endtry
+  endfunction
+  nnoremap <silent> <Space>xq :call <SID>toggle_list('c')<CR>
+  nnoremap <silent> <Space>xl :call <SID>toggle_list('l')<CR>
+
+  nnoremap <silent> <Space>uc :let &l:conceallevel = &l:conceallevel ? 0 : 2<CR>
+  nnoremap <silent> <Space>ub :call <SID>toggle_background()<CR>
+  " The syntax groups under the cursor, in place of LazyVim's inspect
+  nnoremap <silent> <Space>ui
+        \ :echo join(map(synstack(line('.'), col('.')), 'synIDattr(v:val, "name")'), ' > ')<CR>
+
+
+  " Autocmds: LazyVim's (lazyvim/config/autocmds.lua) and dot_config/nvim's
+
+  " Reload files changed outside Vim
+  autocmd vimrc FocusGained,BufEnter *
+        \ if !exists('*getcmdwintype') || getcmdwintype() ==# '' | checktime | endif
+  " Resize the windows when the terminal resizes
+  autocmd vimrc VimResized * let s:tab = tabpagenr() | tabdo wincmd = | execute 'tabnext' s:tab
+  " Go to the last position when opening a file, except in git commits
+  autocmd vimrc BufReadPost *
+        \ if &filetype !~# 'commit\|rebase' && line("'\"") >= 1 && line("'\"") <= line('$')
+        \ | execute 'normal! g`"' | endif
+  " Close these windows with q
+  autocmd vimrc FileType help,qf,man setlocal nobuflisted | nnoremap <buffer> <silent> q :close<CR>
+  " Wrap and check spelling in text
+  autocmd vimrc FileType text,plaintex,typst,gitcommit,markdown setlocal wrap spell
+  autocmd vimrc FileType json,jsonc,json5 setlocal conceallevel=0
+  " Create the missing folders of a file when saving it
+  function! s:create_folders(file) abort
+    if a:file =~# '^\a\a\+:[\/][\/]'
+      return
+    endif
+    let l:dir = fnamemodify(resolve(fnamemodify(a:file, ':p')), ':h')
+    if !isdirectory(l:dir)
+      call mkdir(l:dir, 'p')
+    endif
+  endfunction
+  autocmd vimrc BufWritePre * call s:create_folders(expand('<afile>'))
+  autocmd vimrc BufRead,BufNewFile *.llc_repl,*.bpred setlocal filetype=cpp
+
+
+  " Ctrl+H, J, K and L move between windows and, past the edge, tmux panes, and Ctrl+\ to the
+  " previous one, like vim-tmux-navigator, which Neovim uses. dot_tmux.conf sends them to Vim. If
+  " the plugin is installed anyway, it does this instead
+  if empty(globpath(&packpath, 'pack/*/start/vim-tmux-navigator'))
+    let s:tmux_last_pane = 0
+    function! s:navigate(direction) abort
+      let l:win = winnr()
+      let l:tmux_previous = a:direction ==# 'p' && s:tmux_last_pane
+      if !l:tmux_previous
+        try
+          execute 'wincmd' a:direction
+        catch /^Vim\%((\a\+)\)\=:E11:/
+        endtry
+      endif
+      if empty($TMUX) || (!l:tmux_previous && winnr() != l:win)
+        let s:tmux_last_pane = 0
+        return
+      endif
+      let l:command = ['tmux', '-S', split($TMUX, ',')[0], 'select-pane', '-t', $TMUX_PANE,
+            \ '-' . tr(a:direction, 'phjkl', 'lLDUR')]
+      if exists('*job_start')
+        call job_start(l:command)
+      else
+        call system(join(map(l:command, 'shellescape(v:val)')))
+      endif
+      let s:tmux_last_pane = 1
+    endfunction
+    autocmd vimrc WinEnter * let s:tmux_last_pane = 0
+
+    for [s:key, s:direction] in [['h', 'h'], ['j', 'j'], ['k', 'k'], ['l', 'l'], ['\', 'p']]
+      execute printf('nnoremap <silent> <C-%s> :<C-u>call <SID>navigate(''%s'')<CR>',
+            \ s:key, s:direction)
+      " Not Ctrl+\ in terminals, where it starts Ctrl+\ Ctrl+N
+      if has('terminal') && s:key !=# '\'
+        execute printf('tnoremap <silent> <C-%s> <C-w>:call <SID>navigate(''%s'')<CR>',
+              \ s:key, s:direction)
+      endif
+    endfor
+
+    " netrw maps Ctrl+H and Ctrl+L in its windows, and runs these instead
+    function! VimrcNetrwLeft(islocal) abort
+      call s:navigate('h')
+      return ''
+    endfunction
+    function! VimrcNetrwRight(islocal) abort
+      call s:navigate('l')
+      return ''
+    endfunction
+    let g:Netrw_UserMaps = [['<C-h>', 'VimrcNetrwLeft'], ['<C-l>', 'VimrcNetrwRight']]
+  endif
+
+
+  " Pickers, with Vim's command line
+
+  " The work tree and git folder of the current file's repository, found without running git
+  function! s:git_paths() abort
+    let l:dir = expand('%:p:h')
+    if empty(l:dir) || !isdirectory(l:dir)
+      let l:dir = getcwd()
+    endif
+    let l:upward = escape(l:dir, ' ,') . ';'
+    let l:git_dir = finddir('.git', l:upward)
+    " Worktrees and submodules have a .git file that points to their git folder
+    let l:git_file = findfile('.git', l:upward)
+    if !empty(l:git_file) && (empty(l:git_dir)
+          \ || len(fnamemodify(l:git_file, ':p:h')) > len(fnamemodify(l:git_dir, ':p:h:h')))
+      let l:root = fnamemodify(l:git_file, ':p:h')
+      let l:git = matchstr(get(readfile(l:git_file, '', 1), 0, ''), '^gitdir: \zs.*')
+      return [l:root, l:git =~# '^/' ? l:git : l:root . '/' . l:git]
+    elseif !empty(l:git_dir)
+      let l:git = fnamemodify(l:git_dir, ':p:h')
+      return [fnamemodify(l:git, ':h'), l:git]
+    endif
+    return ['', '']
+  endfunction
+
+  " Ctrl+P and Space Space find files, including hidden ones. Vim 9.1.0831+ matches them fuzzily
+  if exists('+findfunc')
+    function! s:list_files() abort
+      if executable('rg')
+        return systemlist("rg --files --hidden --glob '!.git'")
+      elseif executable('fd')
+        return systemlist('fd --type file --hidden --exclude .git')
+      endif
+      let l:files = systemlist('git ls-files --cached --others --exclude-standard')
+      if !v:shell_error
+        return l:files
+      endif
+      return map(filter(globpath('.', '**', 1, 1), '!isdirectory(v:val)'),
+            \ 'fnamemodify(v:val, ":.")')
+    endfunction
+    " Lists the files once for each command line
+    let s:files = []
+    function! VimrcFindFiles(arg, complete) abort
+      if empty(s:files)
+        let s:files = s:list_files()
+      endif
+      return empty(a:arg) ? copy(s:files) : matchfuzzy(s:files, a:arg)
+    endfunction
+    set findfunc=VimrcFindFiles
+    autocmd vimrc CmdlineEnter : let s:files = []
+  else
+    set path+=**
+    set wildignore+=*/.git/*,*/node_modules/*,*/__pycache__/*,*.o,*.pyc,.DS_Store
+  endif
+  nnoremap <C-p> :find<Space>
+  nnoremap <Space><Space> :find<Space>
+  nnoremap <Space>ff :find<Space>
+  nnoremap <Space>fF :find<Space>
+  nnoremap <Space>fg :find<Space>
+  nnoremap <silent> <Space>fr :browse oldfiles<CR>
+  nnoremap <silent> <Space>fR :browse oldfiles<CR>
+  if exists('*wildtrigger')
+    nnoremap <Space>, :buffer<Space>
+    nnoremap <Space>fb :buffer<Space>
+  else
+    nnoremap <Space>, :ls<CR>:buffer<Space>
+    nnoremap <Space>fb :ls<CR>:buffer<Space>
+  endif
+
+  " Space / and Space s g grep, and Space s w greps for the word under the cursor, into the
+  " quickfix list
+  if executable('rg')
+    let &grepprg = "rg --vimgrep --smart-case --hidden --glob '!.git'"
+    set grepformat=%f:%l:%c:%m
+  else
+    set grepprg=grep\ -rnI\ --exclude-dir=.git\ $*\ .
+  endif
+  nnoremap <Space>/ :silent grep!<Space>
+  nnoremap <Space>sg :silent grep!<Space>
+  nnoremap <Space>sG :silent grep!<Space>
+  nnoremap <silent> <Space>sw :silent grep! -F -- <C-r>=shellescape(expand('<cword>'))<CR><CR>
+  nnoremap <silent> <Space>sW :silent grep! -F -- <C-r>=shellescape(expand('<cword>'))<CR><CR>
+  autocmd vimrc QuickFixCmdPost [^l]* cwindow | redraw!
+  autocmd vimrc QuickFixCmdPost l* lwindow | redraw!
+
+  " Space e and Space E open the explorer on the left, in the repository and in the working folder,
+  " like LazyVim's. It's netrw, showing hidden files as a tree
+  let g:netrw_banner = 0
+  let g:netrw_liststyle = 3
+  let g:netrw_winsize = -40
+  let g:netrw_list_hide = '^\.git/$,^\.DS_Store$'
+  function! s:explore(repository) abort
+    " Without a folder, Lexplore closes the explorer that it opened
+    if exists('t:netrw_lexbufnr') && bufwinnr(t:netrw_lexbufnr) > 0
+      Lexplore
+      return
+    endif
+    let l:dir = a:repository ? s:git_paths()[0] : ''
+    execute 'Lexplore' fnameescape(empty(l:dir) ? getcwd() : l:dir)
+  endfunction
+  nnoremap <silent> <Space>e :call <SID>explore(1)<CR>
+  nnoremap <silent> <Space>E :call <SID>explore(0)<CR>
+  nnoremap <silent> <Space>fe :call <SID>explore(1)<CR>
+  nnoremap <silent> <Space>fE :call <SID>explore(0)<CR>
+
+  if has('terminal')
+    " Space g g opens lazygit in the repository, and Space g G in the working folder, in a tab
+    if executable('lazygit')
+      function! s:lazygit(repository) abort
+        let l:dir = a:repository ? s:git_paths()[0] : ''
+        tabnew
+        call term_start(empty(l:dir) ? ['lazygit'] : ['lazygit', '-p', l:dir],
+              \ {'curwin': 1, 'term_finish': 'close'})
+        setlocal nobuflisted
+      endfunction
+      nnoremap <silent> <Space>gg :call <SID>lazygit(1)<CR>
+      nnoremap <silent> <Space>gG :call <SID>lazygit(0)<CR>
+    endif
+
+    " Ctrl+/ and Space f t open or close a terminal at the bottom, like LazyVim's
+    function! s:toggle_terminal() abort
+      for l:win in range(1, winnr('$'))
+        if getbufvar(winbufnr(l:win), 'vimrc_terminal', 0)
+          execute l:win . 'hide'
+          return
+        endif
+      endfor
+      let l:hidden = filter(range(1, bufnr('$')), 'getbufvar(v:val, "vimrc_terminal", 0)')
+      if empty(l:hidden)
+        execute 'botright terminal ++close ++rows=' . (&lines * 2 / 5)
+        let b:vimrc_terminal = 1
+        setlocal nobuflisted
+      else
+        execute 'botright sbuffer' l:hidden[0]
+        execute 'resize' (&lines * 2 / 5)
+      endif
+    endfunction
+    for s:key in ['<C-/>', '<C-_>', '<Space>ft', '<Space>fT']
+      execute 'nnoremap <silent>' s:key ':call <SID>toggle_terminal()<CR>'
+    endfor
+    tnoremap <silent> <C-/> <C-w>:call <SID>toggle_terminal()<CR>
+    tnoremap <silent> <C-_> <C-w>:call <SID>toggle_terminal()<CR>
+  endif
+
+
+  " Completion menus open as you type, like LazyVim's blink.cmp, on Vim 9.1.1590+...
+  if exists('+autocomplete')
+    set autocomplete
+    silent! set completeopt+=fuzzy
+  endif
+  " ...and as you type commands and searches, on Vim 9.1.1576+
+  if exists('*wildtrigger')
+    set wildmode=noselect:lastused,full
+    silent! set wildoptions+=fuzzy
+    autocmd vimrc CmdlineChanged [:/\?] call wildtrigger()
+  endif
+
+
+  " Yanks reach the terminal's clipboard with OSC 52 when Vim can't reach the system clipboard,
+  " as over SSH. dot_tmux.conf passes them on
+  function! s:osc52_yank() abort
+    if v:event.operator !=# 'y' || index(['', '+', '*'], v:event.regname) < 0
+      return
+    endif
+    let l:text = join(v:event.regcontents, "\n") . (v:event.regtype ==# 'V' ? "\n" : '')
+    if exists('*base64_encode') && exists('*str2blob')
+      let l:base64 = base64_encode(str2blob(split(l:text, "\n", 1)))
+    else
+      let l:base64 = substitute(system('base64', l:text), '\_s', '', 'g')
+    endif
+    let l:sequence = "\<Esc>]52;c;" . l:base64 . "\x07"
+    if exists('*echoraw')
+      call echoraw(l:sequence)
+    else
+      call writefile([l:sequence], '/dev/tty', 'b')
+    endif
+  endfunction
+  if exists('##TextYankPost') && (!empty($SSH_CONNECTION) || !has('clipboard_working'))
+    autocmd vimrc TextYankPost * call s:osc52_yank()
+  endif
+
+
+  " Statusline, like LazyVim's lualine: the mode, the git branch and the file's path on the left,
+  " and the file type, the position and the time on the right
+
+  let s:mode_names = {'n': 'NORMAL', 'no': 'O-PENDING', 'v': 'VISUAL', 'V': 'V-LINE',
+        \ "\<C-v>": 'V-BLOCK', 's': 'SELECT', 'S': 'S-LINE', "\<C-s>": 'S-BLOCK', 'i': 'INSERT',
+        \ 'R': 'REPLACE', 'Rv': 'V-REPLACE', 'c': 'COMMAND', 'r': 'PROMPT', '!': 'SHELL',
+        \ 't': 'TERMINAL'}
+  let s:mode_colors = {'v': 'Visual', 'V': 'Visual', "\<C-v>": 'Visual', 's': 'Visual',
+        \ 'S': 'Visual', "\<C-s>": 'Visual', 'i': 'Insert', 'R': 'Replace', 'c': 'Command',
+        \ 't': 'Terminal'}
+
+  " The path from the working folder, with at most 8 parts, like LazyVim's pretty_path with
+  " dot_config/nvim's length
+  function! s:path_parts() abort
+    let l:path = expand('%:p')
+    if empty(l:path)
+      return []
+    endif
+    let l:cwd = getcwd() . '/'
+    let l:path = stridx(l:path, l:cwd) == 0 ? l:path[len(l:cwd):] : fnamemodify(l:path, ':~')
+    let l:parts = split(l:path, '/', 1)
+    return len(l:parts) > 8 ? [l:parts[0], '…'] + l:parts[-7:] : l:parts
+  endfunction
+  function! VimrcFolder() abort
+    let l:parts = s:path_parts()
+    return len(l:parts) > 1 ? join(l:parts[:-2], '/') . '/' : ''
+  endfunction
+  function! VimrcFile() abort
+    return get(s:path_parts(), -1, '')
+  endfunction
+
+  function! s:update_branch() abort
+    let l:head_file = s:git_paths()[1] . '/HEAD'
+    let l:head = filereadable(l:head_file) ? get(readfile(l:head_file, '', 1), 0, '') : ''
+    let b:vimrc_branch = l:head =~# '^ref: refs/heads/' ? l:head[16:] : l:head[:6]
+  endfunction
+  autocmd vimrc BufEnter,FocusGained,ShellCmdPost * call s:update_branch()
+
+  function! VimrcStatusline() abort
+    if exists('g:statusline_winid') && g:statusline_winid != win_getid()
+      return '%#StatusLineNC# %<%{VimrcFolder()}%{VimrcFile()}%m%r%=%3l:%-2v '
+    endif
+    let [l:left, l:right] = s:separators
+    let l:mode = mode(1)
+    let l:name = get(s:mode_names, l:mode[:1], get(s:mode_names, l:mode[0], l:mode))
+    let l:color = 'Stl' . get(s:mode_colors, l:mode[0], 'Normal')
+    let l:branch = substitute(get(b:, 'vimrc_branch', ''), '%', '%%', 'g')
+    let l:line = '%#' . l:color . 'A# ' . l:name . ' '
+    if empty(l:branch)
+      let l:line .= '%#' . l:color . 'AC#' . l:left
+    else
+      let l:line .= '%#' . l:color . 'B#' . l:left . " \ue0a0 " . l:branch . ' %#StlBC#' . l:left
+    endif
+    let l:line .= '%#StlC# %<%{VimrcFolder()}%#' . (&modified ? 'StlModified' : 'StlFile')
+          \ . '#%{VimrcFile()}' . (&readonly ? '%#StlModified# [RO]' : '') . '%#StlC#%='
+    if exists('*reg_recording') && reg_recording() !=# ''
+      let l:line .= '%#StlModified#recording @' . reg_recording() . ' '
+    endif
+    let l:line .= '%#StlC#' . &filetype . ' %#StlBC#' . l:right
+          \ . '%#' . l:color . 'B# %P %3l:%-2v ' . l:right
+          \ . '%#' . l:color . 'A# ' . (exists('*strftime') ? strftime('%H:%M') : '') . ' '
+    return l:line
+  endfunction
+
+  " Redraws the statusline when the minute changes, for the time
+  function! s:clock(timer) abort
+    redrawstatus!
+    call timer_start((60 - str2nr(strftime('%S'))) * 1000, function('s:clock'))
+  endfunction
+  if has('timers') && exists('*strftime') && !exists('s:clock_started')
+    let s:clock_started = 1
+    call timer_start((60 - str2nr(strftime('%S'))) * 1000, function('s:clock'))
+  endif
+
+  " TokyoNight's lualine colors, or the color scheme's own groups without separators, whose colors
+  " depend on the scheme
+  function! s:statusline_colors() abort
+    if get(s:, 'colors', '') ==# 'tokyonight-night'
+      for [l:mode, l:color] in items({'Normal': '#7aa2f7', 'Insert': '#9ece6a',
+            \ 'Visual': '#bb9af7', 'Replace': '#f7768e', 'Command': '#e0af68',
+            \ 'Terminal': '#73daca'})
+        execute 'hi Stl' . l:mode . 'A cterm=bold gui=bold guifg=#15161e guibg=' . l:color
+        execute 'hi Stl' . l:mode . 'B cterm=NONE gui=NONE guifg=' . l:color . ' guibg=#3b4261'
+        execute 'hi Stl' . l:mode . 'AC cterm=NONE gui=NONE guifg=' . l:color . ' guibg=#16161e'
+      endfor
+      hi StlBC cterm=NONE gui=NONE guifg=#3b4261 guibg=#16161e
+      hi StlC cterm=NONE gui=NONE guifg=#a9b1d6 guibg=#16161e
+      hi StlFile cterm=bold gui=bold guifg=#c0caf5 guibg=#16161e
+      hi StlModified cterm=bold gui=bold guifg=#ff9e64 guibg=#16161e
+      let s:separators = ["\ue0b0", "\ue0b2"]
+    else
+      " Other color schemes: the modes in their colors, like lualine's auto theme
+      for [l:mode, l:groups, l:attr] in [['Normal', ['PmenuSel', 'PmenuThumb', 'TabLineSel'], 'bg'],
+            \ ['Insert', ['String', 'MoreMsg'], 'fg'], ['Visual', ['Special', 'Boolean'], 'fg'],
+            \ ['Replace', ['Number', 'Type'], 'fg'], ['Command', ['Identifier'], 'fg'],
+            \ ['Terminal', ['String', 'MoreMsg'], 'fg']]
+        let [l:cterm, l:gui] = s:group_color(l:groups, l:attr)
+        execute 'hi Stl' . l:mode . 'A cterm=reverse,bold gui=reverse,bold'
+              \ . (empty(l:cterm) ? '' : ' ctermfg=' . l:cterm)
+              \ . (empty(l:gui) ? '' : ' guifg=' . l:gui)
+        execute 'hi! link Stl' . l:mode . 'B StatusLine'
+        execute 'hi! link Stl' . l:mode . 'AC StatusLine'
+      endfor
+      for l:group in ['StlBC', 'StlC', 'StlFile', 'StlModified']
+        execute 'hi! link' l:group 'StatusLine'
+      endfor
+      let s:separators = ['', '']
+    endif
+  endfunction
+
+  " The color of the first group that has one, for the terminal and the GUI
+  function! s:group_color(groups, attr) abort
+    for l:group in a:groups
+      let l:id = synIDtrans(hlID(l:group))
+      " The background of a reversed group is its foreground color
+      let l:attr = synIDattr(l:id, 'reverse', 'cterm') ? (a:attr ==# 'bg' ? 'fg' : 'bg') : a:attr
+      let l:colors = [synIDattr(l:id, l:attr, 'cterm'), synIDattr(l:id, l:attr . '#', 'gui')]
+      if l:colors !=# ['', '']
+        return l:colors
+      endif
+    endfor
+    return ['', '']
+  endfunction
+
+
+  " Tabline, like LazyVim's bufferline: the open buffers, and the tab pages when there are several
+
+  function! VimrcTabline() abort
+    let l:buffers = s:listed_buffers()
+    let l:names = map(copy(l:buffers), 'fnamemodify(bufname(v:val), ":t")')
+    let l:items = []
+    for l:i in range(len(l:buffers))
+      let l:name = empty(l:names[l:i]) ? '[No Name]' : l:names[l:i]
+      " Buffers with the same name show their folder too
+      if !empty(l:names[l:i]) && count(l:names, l:names[l:i]) > 1
+        let l:name = fnamemodify(bufname(l:buffers[l:i]), ':h:t') . '/' . l:name
+      endif
+      let l:name .= getbufvar(l:buffers[l:i], '&modified') ? ' ●' : ''
+      call add(l:items, [l:buffers[l:i] == bufnr('%'), ' ' . l:name . ' '])
+    endfor
+    " Leave out buffers from the start, or from the end once the current one is first, until the
+    " rest fit
+    let l:width = &columns - (tabpagenr('$') > 1 ? 4 * tabpagenr('$') : 0)
+    while len(l:items) > 1
+          \ && strdisplaywidth(join(map(copy(l:items), 'v:val[1]'), '')) > l:width
+      call remove(l:items, l:items[0][0] ? -1 : 0)
+    endwhile
+    let l:line = ''
+    for [l:current, l:text] in l:items
+      let l:line .= (l:current ? '%#TabLineSel#' : '%#TabLine#')
+            \ . substitute(l:text, '%', '%%', 'g')
+    endfor
+    let l:line .= '%#TabLineFill#%='
+    if tabpagenr('$') > 1
+      for l:tab in range(1, tabpagenr('$'))
+        let l:line .= (l:tab == tabpagenr() ? '%#TabLineSel#' : '%#TabLine#')
+              \ . '%' . l:tab . 'T ' . l:tab . ' '
+      endfor
+      let l:line .= '%T'
+    endif
+    return l:line
+  endfunction
+
+  " Shows the tabline when there are two buffers or tab pages, like bufferline. When a buffer is
+  " being deleted, it's still listed
+  function! s:update_tabline(deleted) abort
+    let l:buffers = len(s:listed_buffers()) - (a:deleted && buflisted(a:deleted))
+    let &showtabline = l:buffers > 1 || tabpagenr('$') > 1 ? 2 : 0
+  endfunction
+  autocmd vimrc VimEnter,BufAdd,BufEnter,TabEnter * call s:update_tabline(0)
+  autocmd vimrc BufDelete,BufWipeout * call s:update_tabline(str2nr(expand('<abuf>')))
+
+
+  " Colors: TokyoNight Night, like Neovim, in terminals that show truecolor. Otherwise habamax,
+  " Vim 9's colors that LazyVim falls back to
+
+  let s:truecolor = has('gui_running') || (has('termguicolors') && &t_Co >= 256
+        \ && $TERM_PROGRAM !=# 'Apple_Terminal' && empty($STY))
+  if s:truecolor && !has('gui_running')
+    " Vim only knows how xterm-like terminals take truecolor
+    if empty(&t_8f)
+      let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+      let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+    endif
+    " Undercurled spelling mistakes. Vim takes the undercurl code from terminfo's Cs, which means
+    " the cursor color for tmux and xterm
+    if exists('&t_Cs')
+      let &t_Cs = "\<Esc>[4:3m"
+      let &t_Ce = "\<Esc>[4:0m"
+    endif
+    set termguicolors
+  endif
+
+  " TokyoNight Night's colors for Vim's own groups, from
+  " https://github.com/folke/tokyonight.nvim/blob/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/extras/vim/colors/tokyonight-night.vim
+  " (Apache License 2.0), without the groups for plugins and Neovim. Terminal Vim takes bold, italic
+  " and the like from cterm even with truecolor, and cterm colors in place of NONE ones, so each
+  " group also sets those
+  function! s:tokyonight() abort
+    hi clear
+    if exists('g:syntax_on')
+      syntax reset
+    endif
+    hi Character cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#9ece6a
+    hi ColorColumn cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#15161e
+    hi Comment cterm=italic ctermfg=NONE ctermbg=NONE gui=italic guibg=NONE guifg=#565f89
+    hi Conceal cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#737aa2
+    hi Constant cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#ff9e64
+    hi Cursor cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#c0caf5 guifg=#1a1b26
+    hi CursorColumn cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#292e42
+    hi CursorIM cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#c0caf5 guifg=#1a1b26
+    hi CursorLine cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#292e42
+    hi CursorLineNr cterm=bold ctermfg=NONE ctermbg=NONE gui=bold guibg=NONE guifg=#ff9e64
+    hi Debug cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#ff9e64
+    hi DiffAdd cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#243e4a
+    hi DiffChange cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#1f2231
+    hi DiffDelete cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#4a272f
+    hi DiffText cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#394b70
+    hi Directory cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#7aa2f7
+    hi EndOfBuffer cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#1a1b26
+    hi Error cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#db4b4b
+    hi ErrorMsg cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#db4b4b
+    hi FoldColumn cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#1a1b26 guifg=#565f89
+    hi Folded cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#3b4261 guifg=#7aa2f7
+    hi Function cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#7aa2f7
+    hi Identifier cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#bb9af7
+    hi IncSearch cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#ff9e64 guifg=#15161e
+    hi Keyword cterm=italic ctermfg=NONE ctermbg=NONE gui=italic guibg=NONE guifg=#7dcfff
+    hi LineNr cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#3b4261
+    hi LineNrAbove cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#3b4261
+    hi LineNrBelow cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#3b4261
+    hi MatchParen cterm=bold ctermfg=NONE ctermbg=NONE gui=bold guibg=NONE guifg=#ff9e64
+    hi ModeMsg cterm=bold ctermfg=NONE ctermbg=NONE gui=bold guibg=NONE guifg=#a9b1d6
+    hi MoreMsg cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#7aa2f7
+    hi NonText cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#545c7e
+    hi Normal cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#1a1b26 guifg=#c0caf5
+    hi Operator cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#89ddff
+    hi Pmenu cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#16161e guifg=#c0caf5
+    hi PmenuMatch cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#16161e guifg=#2ac3de
+    hi PmenuMatchSel cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#343a55 guifg=#2ac3de
+    hi PmenuSbar cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#1f1f29
+    hi PmenuSel cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#343a55
+    hi PmenuThumb cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#3b4261
+    hi PreProc cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#7dcfff
+    hi Question cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#7aa2f7
+    hi QuickFixLine cterm=bold ctermfg=NONE ctermbg=NONE gui=bold guibg=#283457
+    hi Search cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#3d59a1 guifg=#c0caf5
+    hi SignColumn cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#1a1b26 guifg=#3b4261
+    hi Special cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#2ac3de
+    hi SpecialKey cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#545c7e
+    hi SpellBad cterm=undercurl ctermfg=NONE ctermbg=NONE gui=undercurl guibg=NONE guisp=#db4b4b
+    hi SpellCap cterm=undercurl ctermfg=NONE ctermbg=NONE gui=undercurl guibg=NONE guisp=#e0af68
+    hi SpellLocal cterm=undercurl ctermfg=NONE ctermbg=NONE gui=undercurl guibg=NONE guisp=#0db9d7
+    hi SpellRare cterm=undercurl ctermfg=NONE ctermbg=NONE gui=undercurl guibg=NONE guisp=#1abc9c
+    hi Statement cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#bb9af7
+    hi StatusLine cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#16161e guifg=#a9b1d6
+    hi StatusLineNC cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#16161e guifg=#3b4261
+    hi String cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#9ece6a
+    hi TabLine cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#16161e guifg=#3b4261
+    hi TabLineFill cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#15161e
+    hi TabLineSel cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#7aa2f7 guifg=#15161e
+    hi Title cterm=bold ctermfg=NONE ctermbg=NONE gui=bold guibg=NONE guifg=#7aa2f7
+    hi Todo cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#e0af68 guifg=#1a1b26
+    hi Type cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#2ac3de
+    hi Underlined cterm=underline ctermfg=NONE ctermbg=NONE gui=underline guibg=NONE
+    hi VertSplit cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#15161e
+    hi Visual cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#283457
+    hi VisualNOS cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#283457
+    hi WarningMsg cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#e0af68
+    hi Whitespace cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#3b4261
+    hi WildMenu cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#283457
+    hi debugBreakpoint cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#192b38 guifg=#0db9d7
+    hi debugPC cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#16161e
+    hi diffAdded cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#243e4a guifg=#449dab
+    hi diffChanged cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#1f2231 guifg=#6183bb
+    hi diffFile cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#7aa2f7
+    hi diffIndexLine cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#bb9af7
+    hi diffLine cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#565f89
+    hi diffNewFile cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#243e4a guifg=#2ac3de
+    hi diffOldFile cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#4a272f guifg=#2ac3de
+    hi diffRemoved cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#4a272f guifg=#914c54
+    hi helpCommand cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#414868 guifg=#7aa2f7
+    hi helpExample cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#565f89
+    hi htmlH1 cterm=bold ctermfg=NONE ctermbg=NONE gui=bold guibg=NONE guifg=#bb9af7
+    hi htmlH2 cterm=bold ctermfg=NONE ctermbg=NONE gui=bold guibg=NONE guifg=#7aa2f7
+    hi lCursor cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=#c0caf5 guifg=#1a1b26
+    hi qfFileName cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#7aa2f7
+    hi qfLineNr cterm=NONE ctermfg=NONE ctermbg=NONE gui=NONE guibg=NONE guifg=#737aa2
+    hi! link CurSearch IncSearch
+    hi! link Delimiter Special
+    " Vim's statusline of terminal windows, which Neovim doesn't have
+    hi! link StatusLineTerm StatusLine
+    hi! link StatusLineTermNC StatusLineNC
+  endfunction
+
+  function! s:apply_colors() abort
+    if &background ==# 'dark' && s:truecolor
+      call s:tokyonight()
+      let s:colors = 'tokyonight-night'
+    else
+      let s:colors = ''
+      silent! execute 'colorscheme' (&background ==# 'dark' ? 'habamax' : 'default')
+    endif
+    call s:statusline_colors()
+  endfunction
+
+  " Space u b switches between light colors, Vim's default ones, and the dark ones
+  function! s:toggle_background() abort
+    " So that Vim doesn't reload the current colors for the new background
+    unlet! g:colors_name
+    let &background = &background ==# 'dark' ? 'light' : 'dark'
+    call s:apply_colors()
+  endfunction
+
+  autocmd vimrc ColorScheme * let s:colors = get(g:, 'colors_name', '') | call s:statusline_colors()
+  set background=dark
+  call s:apply_colors()
+  set statusline=%!VimrcStatusline() noshowmode
+  set tabline=%!VimrcTabline()
+
+  " Like LazyVim: no ~ past the end of the file, ╱ in deleted diff lines and blank fold lines, and
+  " a vertical line between windows like Neovim's
+  try
+    let &fillchars = 'vert:│,fold: ,diff:╱,eob: '
+  catch
+    let &fillchars = 'vert:│,fold: ,diff:╱'
+  endtry
+endif

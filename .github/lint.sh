@@ -2,7 +2,8 @@
 # Renders the chezmoi templates for each OS, answering yes and then no to the
 # prompts, and checks them along with the files that aren't templates: shell
 # scripts with shellcheck, zsh files with zsh -n, PowerShell with its parser,
-# and TOML, YAML and git config syntax. Needs chezmoi, zsh, and the tools in
+# TOML, YAML and git config syntax, and that dot_vimrc loads in vim and vim.tiny
+# (vi without +eval) without errors. Needs chezmoi, zsh, and the tools in
 # mise.toml.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -71,4 +72,15 @@ for file in $(git ls-files '*.ps1'); do
 done
 for file in $(git ls-files '*.toml' '*.lock' ':!:.chezmoiexternal.toml'); do
     toml "$file"
+done
+
+echo "# dot_vimrc, in the Vims that are installed, including vi without +eval"
+for vim in vim vim.tiny; do
+    command -v "$vim" >/dev/null 2>&1 || continue
+    # -es exits with 1 after an error, and -V1 shows the errors. Undo files go to $out
+    if ! XDG_STATE_HOME="$out" "$vim" -N -u dot_vimrc -i NONE -es '+qa!' </dev/null; then
+        XDG_STATE_HOME="$out" "$vim" -N -u dot_vimrc -i NONE -es -V1 '+qa!' </dev/null || true
+        echo "$vim has errors loading dot_vimrc" >&2
+        exit 1
+    fi
 done
