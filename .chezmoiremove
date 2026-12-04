@@ -14,15 +14,52 @@
 .config/nvim/after/ftplugin/verilog.lua
 .config/nvim/lua/plugins/example.lua
 
-# The old names of renamed plugin specs. lazy.nvim loads every file in
-# lua/plugins, so it would load these as well as the renamed ones
+# Plugin specs that were renamed or removed. lazy.nvim loads every file in
+# lua/plugins, so it would still load these
+.config/nvim/lua/plugins/alpha-nvim.lua
+.config/nvim/lua/plugins/dashboard-nvim.lua
+.config/nvim/lua/plugins/fzf-lua.lua
+.config/nvim/lua/plugins/github-nvim-theme.lua
+.config/nvim/lua/plugins/neo-tree.lua
+.config/nvim/lua/plugins/none-ls.lua
+.config/nvim/lua/plugins/null-ls.lua
 .config/nvim/lua/plugins/nvim-lint.lua
 .config/nvim/lua/plugins/nvim-lspconfig.lua
+.config/nvim/lua/plugins/nvim-notify.lua
+.config/nvim/lua/plugins/nvim-spectre.lua
 .config/nvim/lua/plugins/nvim-treesitter.lua
+.config/nvim/lua/plugins/telescope.lua
 .config/nvim/lua/plugins/vim-tmux-navigator.lua
+.config/nvim/lua/plugins/zen-mode.lua
 
-# IdeaVim's config, which nothing uses anymore
+# Neovim's old Vimscript configs. Neovim reports a conflict when init.vim is
+# next to init.lua, and on Windows it reads the one in AppData when
+# XDG_CONFIG_HOME isn't set
+.config/nvim/init.vim
+AppData/Local/nvim/init.vim
+
+# Loaded by older versions of .zshrc
+.config/fzf/completion.zsh
+.config/fzf/key-bindings.zsh
+.config/zsh/openvpn3.zsh
+.local/share/zsh-nvm
+
+# Configs for software that nothing uses anymore
+.alacritty.toml
+.alacritty.yml
+.config/bpytop
+.config/hatch
+.config/komorebi
+.config/lf
+.config/tmuxinator
+.config/whkdrc
 .ideavimrc
+
+# Tools that .chezmoiexternal.toml used to download. mise installs the CLI
+# tools now
+.local/bin/delta
+.local/bin/lf
+.local/bin/starship
 
 # Vim's copy of vim-tmux-navigator, which .vimrc replaces with its own tmux
 # navigation. Neovim installs its own copy with lazy.nvim
