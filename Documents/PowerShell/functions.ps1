@@ -1,7 +1,3 @@
-function setViCommandMode{
-    [Microsoft.PowerShell.PSConsoleReadLine]::ViCommandMode()
-}
-
 # aliased: https://github.com/renemarc/dotfiles/blob/master/dot_config/powershell/functions.ps1
 function Set-LocationUp {
     <#

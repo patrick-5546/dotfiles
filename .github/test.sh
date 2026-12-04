@@ -145,6 +145,7 @@ done
 [[ $(bindkey -M viins "^F") == *" fzf-file-widget" ]] || print "Ctrl-F: $(bindkey -M viins "^F")"
 [[ $(bindkey -M viins "^T") == *" self-insert" ]] || print "Ctrl-T: $(bindkey -M viins "^T")"
 [[ $(bindkey -M viins "^R") == *" atuin-"* ]] || print "Ctrl-R: $(bindkey -M viins "^R")"
+atuin_config=$(atuin config check 2>&1) || print "atuin config check: $atuin_config"
 (( $+functions[__zoxide_z] )) || print "zoxide isn'\''t initialized"
 '
 tools=(atuin bat delta dust fd fzf gh go lazygit lsd node npm nvim rg starship tmux tree-sitter uv uvx ya yazi zoxide)

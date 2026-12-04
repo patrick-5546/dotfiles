@@ -19,8 +19,6 @@ if [[ -n $WSL_DISTRO_NAME ]]; then
     }
 fi
 
-autoload -U colors && colors
-
 # Basic auto/tab complete:
 fpath=($HOME/.config/zsh/completions $fpath)
 autoload -Uz compinit
@@ -52,6 +50,7 @@ source $HOME/.config/zsh/functions.zsh
 # vi mode
 bindkey -v
 export KEYTIMEOUT=10
+# Ctrl-R searches history even without fzf and atuin, which rebind it
 bindkey "^R" history-incremental-search-backward
 bindkey '^[[3~' delete-char
 
@@ -88,7 +87,6 @@ export PATH=$HOME/.cargo/bin:$PATH
 export PATH=$HOME/.local/bin:$PATH
 export VISUAL=nvim
 export EDITOR="$VISUAL"
-export DOCKER_BUILDKIT=1
 
 # Tools installed by mise: https://mise.jdx.dev
 eval "$($HOME/.local/bin/mise activate zsh)"
@@ -124,7 +122,7 @@ bindkey -M viins '^T' self-insert
 source $HOME/.local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Atuin: https://github.com/atuinsh/atuin
-eval "$(atuin init zsh --disable-up-arrow --disable-ai)"
+eval "$(atuin init zsh --disable-up-arrow)"
 
 # Zoxide: https://github.com/ajeetdsouza/zoxide
 eval "$(zoxide init zsh)"

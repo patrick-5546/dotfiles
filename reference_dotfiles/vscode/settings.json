@@ -1,18 +1,9 @@
 {
-    // Python
-    "python.linting.enabled": true,
-    "python.linting.flake8Enabled": true,
-    "python.linting.flake8Args": [
-        "--max-line-length=120",
-        "--ignore=E741"
-    ],
-
     // Editor
     "editor.rulers": [100, 120],
     "editor.wordWrap": "on",
     "editor.lineNumbers": "relative",
     "editor.renderWhitespace": "trailing",
-    "editor.bracketPairColorization.enabled": true,
     "editor.guides.bracketPairs":"active",
     "editor.minimap.enabled": false,  // code preview beside scrollbar takes too much space
     "editor.fontSize": 12,
@@ -131,9 +122,6 @@
 
     // Misc
     "workbench.iconTheme": "vscode-icons",
-    "workbench.editorAssociations": {
-        "*.ipynb": "jupyter-notebook"  //  vscode doesn't automatically recognize this
-    },
     "notebook.cellToolbarLocation": {
         "default": "right",
         "jupyter-notebook": "left"
