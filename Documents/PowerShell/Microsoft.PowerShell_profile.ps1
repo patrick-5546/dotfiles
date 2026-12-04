@@ -2,7 +2,6 @@
 # profile elsewhere, such as in a Documents folder that's in OneDrive
 $ProfilePath = $PSScriptRoot
 
-# Functions
 . $ProfilePath/functions.ps1
 . $ProfilePath/ssh.autocomplete.ps1
 
@@ -14,7 +13,6 @@ Set-PSReadLineOption -EditMode Vi
 Set-PSReadLineOption -ViModeIndicator Script -ViModeChangeHandler {
     if ($args[0] -eq 'Command') { Write-Host -NoNewline "`e[1 q" } else { Write-Host -NoNewline "`e[5 q" }
 }
-# Shows navigable menu of all options when hitting Tab
 Set-PSReadlineKeyHandler -Key Tab -Function MenuComplete
 # Search history for commands that start with the currently entered text
 Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
@@ -25,7 +23,6 @@ Set-PSReadlineKeyHandler -Chord 'Ctrl+k' -Function PreviousSuggestion
 # Edit the command in Neovim, $env:VISUAL, like in zsh
 Set-PSReadLineKeyHandler -Chord 'Ctrl+e' -Function ViEditVisually
 
-# Aliases
 . $ProfilePath/aliases.ps1
 
 # Environment variables

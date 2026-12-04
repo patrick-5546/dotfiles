@@ -2,9 +2,8 @@
 # mise.lock to ~/.config/mise, and the run_onchange_after_install-cli-tools
 # scripts install the tools whenever either changes.
 #
-# - mise installs the tools in ~/.local/share/mise/installs, or
-#   %LOCALAPPDATA%\mise\installs on Windows. `mise activate` in .zshrc and the
-#   PowerShell profile puts the versions in mise.lock on PATH.
+# - `mise activate` in .zshrc and the PowerShell profile puts the versions in
+#   mise.lock on PATH.
 # - mise.lock pins the version, URL and checksum of each tool, so that every
 #   machine installs the same builds. The install scripts only install what it
 #   lists (`mise install --locked`).
@@ -12,9 +11,7 @@
 #   with `mise upgrade`. Both keep these comments and update mise.lock. After
 #   editing this file by hand, update mise.lock with `mise lock --global`. Then
 #   save the changes with `chezmoi re-add ~/.config/mise`, and commit them.
-# - Roll back an update by reverting its commit and running `chezmoi apply`.
 # - Run a tool once without adding it with `mise exec TOOL@VERSION -- COMMAND`.
-#   mise updates itself, or run `mise self-update`.
 #
 # See https://mise.jdx.dev/configuration.html
 
@@ -41,8 +38,7 @@ self_update.auto = true
 # On Linux, the glibc builds of atuin and yazi need glibc 2.39 (Ubuntu 24.04),
 # so use their static musl builds until the dotfiles drop Ubuntu 22.04. mise
 # uses glibc builds for the other tools, which matters for lsd: its musl build
-# shows uid/gid instead of user names. mise skips tmux on Windows, which it has
-# no builds for.
+# shows uid/gid instead of user names.
 atuin = { version = "latest", libc = "musl" }
 bat = "latest"
 # macOS ships openrsync instead of GNU rsync, which lacks some of its options
@@ -66,6 +62,7 @@ neovim = "latest"
 node = "lts"
 ripgrep = "latest"
 starship = "latest"
+# mise skips tmux on Windows, which it has no builds for
 tmux = "latest"
 uv = "latest"
 yazi = { version = "latest", libc = "musl" }

@@ -11,14 +11,15 @@ function zle-keymap-select {
 }
 
 zle-line-init() {
-    zle -K viins # initiate `vi insert` as keymap (can be removed if `bindkey -V` has been set elsewhere)
+    zle -K viins # initiate `vi insert` as keymap (can be removed if `bindkey -v` has been set elsewhere)
     zle set-local-history -n 1 # up/down skip commands shared from other shells; ctrl-r still finds them
     echo -ne "\e[5 q"
 }
 
-preexec() { echo -ne '\e[5 q' ;} # Use beam shape cursor for each new prompt.
+preexec() { echo -ne '\e[5 q' ;} # Start each command with a beam shape cursor.
 
-# Check if main exists and use instead of master
+# The repository's main branch: main or trunk, locally or on origin or
+# upstream, otherwise master
 function git_main_branch() {
   command git rev-parse --git-dir &>/dev/null || return
   local ref
@@ -32,7 +33,7 @@ function git_main_branch() {
   echo master
 }
 
-# Outputs the name of the current branch
+# The current branch, or the commit when HEAD is detached
 function git_current_branch() {
   ref=$(git symbolic-ref HEAD 2> /dev/null) || \
   ref=$(git rev-parse --short HEAD 2> /dev/null) || return

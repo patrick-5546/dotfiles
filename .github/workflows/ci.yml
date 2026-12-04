@@ -1,4 +1,3 @@
-# Lints the rendered templates and installs the dotfiles on fresh machines
 name: CI
 
 on:
