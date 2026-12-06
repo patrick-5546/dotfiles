@@ -2,7 +2,8 @@ return {
   {
     -- https://github.com/christoomey/vim-tmux-navigator
     "christoomey/vim-tmux-navigator",
-    -- enabled = false,
+    -- Windows has no tmux, and LazyVim's own keys move between Neovim windows
+    enabled = not LazyVim.is_win(),
     keys = {
       -- overwrite lazyvim mappings with vim-tmux-navigator mappings
       -- https://github.com/christoomey/vim-tmux-navigator/blob/master/plugin/tmux_navigator.vim
