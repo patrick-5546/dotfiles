@@ -1,0 +1,3 @@
+# LF on every OS, even where core.autocrlf is true: chezmoi applies the files
+# as checked out, and tools such as lazy.nvim rewrite them with LF
+* text=auto eol=lf
