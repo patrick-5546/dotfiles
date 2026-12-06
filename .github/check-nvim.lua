@@ -159,7 +159,7 @@ end
 local servers = {
   { file = "check.py", names = { vim.g.lazyvim_python_lsp or "pyright", vim.g.lazyvim_python_ruff or "ruff" } },
   { file = "check.md", names = { "rumdl" } },
-  { file = "check.sv", names = { "verible" } },
+  { file = "check.sv", names = { "slang_server", "verible" } },
 }
 
 local function check_language_servers()
