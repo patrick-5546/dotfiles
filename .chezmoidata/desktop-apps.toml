@@ -17,6 +17,9 @@ desktopApps = [
     { name = "Maccy", cask = "maccy" },
     { name = "Microsoft To Do", mas = 1274495053, msstore = "9NBLGGH5R558" },
     { name = "Nextcloud", cask = "nextcloud", winget = "Nextcloud.NextcloudDesktop" },
+    # From the App Store on macOS, which updates it. Its cask relies on
+    # Microsoft AutoUpdate, which it doesn't install
+    { name = "OneNote", mas = 784801555, msstore = "XPFFZHVGQWWLHB" },
     # The new Outlook for Windows, not classic Outlook
     { name = "Outlook", winget = "Microsoft.Outlook" },
     { name = "Plezy", cask = "plezy", winget = "edde746.Plezy" },
