@@ -35,12 +35,12 @@ minimum_release_age = "7d"
 self_update.auto = true
 
 [tools]
-# On Linux, the glibc builds of atuin and yazi need glibc 2.39 (Ubuntu 24.04),
-# so use their static musl builds until the dotfiles drop Ubuntu 22.04. mise
-# uses glibc builds for the other tools, which matters for lsd: its musl build
-# shows uid/gid instead of user names.
+# On Linux, the glibc builds of atuin, bat and yazi need glibc 2.39
+# (Ubuntu 24.04), so use their static musl builds until the dotfiles drop
+# Ubuntu 22.04. mise uses glibc builds for the other tools, which matters for
+# lsd: its musl build shows uid/gid instead of user names.
 atuin = { version = "latest", libc = "musl" }
-bat = "latest"
+bat = { version = "latest", libc = "musl" }
 # macOS ships openrsync instead of GNU rsync, which lacks some of its options
 "conda:rsync" = { version = "latest", os = ["macos"] }
 # The tree-sitter CLI, which nvim-treesitter builds parsers with. Its official
