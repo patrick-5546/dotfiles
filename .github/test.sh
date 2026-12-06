@@ -120,7 +120,9 @@ output=$(WSL_DISTRO_NAME=Ubuntu PATH="$PATH:/mnt/c/WINDOWS/system32:/mnt/c/Windo
 if [ "$output" != $'/mnt/c/WINDOWS/system32\n/mnt/c/Windows\n/mnt/c/Program Files/Microsoft VS Code/bin' ]; then
     fail "On WSL, PATH should only keep System32, Windows and VS Code from /mnt, but has: $output"
 fi
-# Prints the problems it finds. It expands in zsh, not here:
+# Prints the problems it finds. On Linux, ldd also catches a tool that needs a
+# newer glibc only for weak symbols, which runs but prints a warning every time.
+# It expands in zsh, not here:
 # shellcheck disable=SC2016
 zsh_checks='
 mise_installs=${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/installs
@@ -136,6 +138,8 @@ for tool in "$@"; do
         print "$tool should come from mise, but is ${commands[$tool]:-missing}"
     elif ! tool_version $tool >/dev/null 2>&1; then
         print "$tool doesn'\''t run: $(tool_version $tool 2>&1)"
+    elif [[ $OSTYPE == linux* ]] && missing=$(ldd $commands[$tool] 2>&1 | grep "not found"); then
+        print "$tool is missing libraries or glibc versions: $missing"
     fi
 done
 for tool in atuin bat chezmoi delta dust fd gh lsd mise rg starship uv uvx ya yazi zoxide; do
