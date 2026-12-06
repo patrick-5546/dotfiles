@@ -5,13 +5,13 @@
 # - Run `mise trust` once in a new clone, then `mise install`.
 # - mise.lock pins each tool. Update them with `mise upgrade`, or update
 #   mise.lock with `mise lock` after editing this file.
+# - mise.lock has downloads for the platforms in lockfile_platforms, which comes
+#   from ~/.config/mise/config.toml (dot_config/mise/config.toml). A different
+#   list here would apply to every lockfile that mise updates in this folder,
+#   and drop the platforms it leaves out from ~/.config/mise/mise.lock.
 # - CI's lint job installs these with jdx/mise-action.
 #
 # See https://mise.jdx.dev/configuration.html
-
-[settings]
-# Platforms that mise.lock has downloads for: CI's and yours
-lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
 
 [tools]
 actionlint = "latest"
