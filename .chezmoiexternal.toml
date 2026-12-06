@@ -1,3 +1,4 @@
+{{ $tokyonight := "https://raw.githubusercontent.com/folke/tokyonight.nvim/cdc07ac78467a233fd62c493de29a17e0cf2b2b6" -}}
 {{ if or (eq .chezmoi.os "darwin") (eq .chezmoi.os "linux") -}}
 [".local/share/zsh-syntax-highlighting"]
     type = "git-repo"
@@ -9,22 +10,22 @@
     refreshPeriod = "168h"
 [".config/btop/themes/tokyonight_night.theme"]
     type = "file"
-    url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/extras/btop/tokyonight_night.theme"
+    url = "{{ $tokyonight }}/extras/btop/tokyonight_night.theme"
 [".config/btop/themes/LICENSE-tokyonight"]
     type = "file"
-    url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/LICENSE"
+    url = "{{ $tokyonight }}/LICENSE"
 {{- end }}
 [".config/yazi/flavors/tokyo-night.yazi/tmtheme.xml"]
     type = "file"
-    url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/extras/sublime/tokyonight_night.tmTheme"
+    url = "{{ $tokyonight }}/extras/sublime/tokyonight_night.tmTheme"
 [".config/yazi/flavors/tokyo-night.yazi/LICENSE-tokyonight"]
     type = "file"
-    url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/LICENSE"
+    url = "{{ $tokyonight }}/LICENSE"
 [".config/yazi/flavors/tokyo-night.yazi/LICENSE-yazi"]
     type = "file"
     url = "https://raw.githubusercontent.com/BennyOe/tokyo-night.yazi/8e6296f14daff24151c736ebd0b9b6cd89b02b03/LICENSE"
 {{ if eq .chezmoi.os "darwin" -}}
 [".config/ghostty/themes/tokyonight_night"]
     type = "file"
-    url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/extras/ghostty/tokyonight_night"
+    url = "{{ $tokyonight }}/extras/ghostty/tokyonight_night"
 {{- end }}
