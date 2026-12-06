@@ -152,7 +152,7 @@ done
 atuin_config=$(atuin config check 2>&1) || print "atuin config check: $atuin_config"
 (( $+functions[__zoxide_z] )) || print "zoxide isn'\''t initialized"
 '
-tools=(atuin bat delta dust fd fzf gh go lazygit lsd node npm nvim rg starship tmux tree-sitter uv uvx ya yazi zoxide)
+tools=(atuin bat btop delta dust fd fzf gh go lazygit lsd node npm nvim rg starship tmux tree-sitter uv uvx ya yazi zoxide)
 output=$(in_pty zsh -i -c "$zsh_checks" zsh "${tools[@]}") && status=0 || status=$?
 if [ "$status" -ne 0 ] || [ -n "$output" ]; then
     fail "The zsh checks exited with $status and printed: $output"

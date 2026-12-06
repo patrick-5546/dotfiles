@@ -16,7 +16,6 @@ install-packages-windows.ps1
 
 # macOS files
 {{ if ne .chezmoi.os "darwin" -}}
-.config/btop
 .config/ghostty
 .hushlogin
 install-desktop-apps-macos.sh
@@ -24,6 +23,7 @@ install-desktop-apps-macos.sh
 
 # unix files
 {{ if eq .chezmoi.os "windows" -}}
+.config/btop
 .config/zsh
 .tmux.conf
 .zshenv

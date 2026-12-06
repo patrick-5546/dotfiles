@@ -41,6 +41,9 @@ self_update.auto = true
 # lsd: its musl build shows uid/gid instead of user names.
 atuin = { version = "latest", libc = "musl" }
 bat = { version = "latest", libc = "musl" }
+# btop's own releases are static Linux builds, which can't show GPUs, so use
+# conda-forge's, which has macOS builds too. btop doesn't run on Windows
+"conda:btop" = { version = "latest", os = ["linux", "macos"] }
 # macOS ships openrsync instead of GNU rsync, which lacks some of its options
 "conda:rsync" = { version = "latest", os = ["macos"] }
 # The tree-sitter CLI, which nvim-treesitter builds parsers with. Its official
