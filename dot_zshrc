@@ -132,4 +132,6 @@ eval "$(starship init zsh)"
 
 # Machine-specific settings, kept out of the dotfiles. Last, so they can
 # override anything above
-[[ -r $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
+if [[ -r $HOME/.zshrc.local ]]; then
+    source $HOME/.zshrc.local
+fi
