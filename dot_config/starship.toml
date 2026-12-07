@@ -8,9 +8,10 @@ unknown_indicator = "unknownsh"
 style = "cyan bold"
 disabled = false
 
-# The same user on every machine, so it adds nothing
+# user@hostname on every prompt, since users and machines vary
 [username]
-disabled = true
+format = "[$user]($style)"
+show_always = true
 
 [aws]
 symbol = " "
@@ -122,9 +123,9 @@ symbol = " "
 symbol = " "
 
 [hostname]
-# Every prompt, to tell this machine from the remote ones
+# See [username]
 ssh_only = false
-format = "[$ssh_symbol$hostname](bold red) "
+format = "@[$hostname](bold red) [$ssh_symbol](bold blue)"
 ssh_symbol = " "
 
 [java]
