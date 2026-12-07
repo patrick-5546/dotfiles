@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Installs the system packages the dotfiles need and makes zsh the login
 # shell. chezmoi runs this before applying files and again only when the
 # rendered script changes. sudo is only used when something is missing.
@@ -13,6 +13,12 @@ as_root() {
 }
 
 {{ if eq .chezmoi.os "linux" -}}
+# NixOS has no apt-get or ldconfig, and its system configuration sets the
+# login shell, so there's nothing for this script to do
+if [ -e /etc/NIXOS ]; then
+    exit 0
+fi
+
 missing=()
 need() {  # need COMMAND [PACKAGE]
     command -v "$1" >/dev/null 2>&1 || missing+=("${2:-$1}")
