@@ -57,6 +57,9 @@ fd = "latest"
 fzf = "latest"
 gh = "latest"
 go = "latest"
+# Lets snacks.nvim show images other than PNGs, in Ghostty and over SSH from
+# it. Windows Terminal can't show images
+imagemagick = { version = "latest", os = ["linux", "macos"] }
 lazygit = "latest"
 lsd = "latest"
 # macOS ships GNU make 3.81 from 2006, the last version under GPLv2

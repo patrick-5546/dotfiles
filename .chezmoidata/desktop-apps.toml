@@ -1,8 +1,8 @@
 # The desktop apps that chezmoi installs on macOS and Windows, if you answer yes
-# to its prompt. Each app has a Homebrew formula or cask, or a Mac App Store ID,
-# for macOS, and a winget ID or Microsoft Store ID for Windows. Leave them out
-# for an OS that the app isn't on. Find more with `brew search`, `mas search`
-# and `winget search`.
+# to its prompt. Each app has a Homebrew cask or a Mac App Store ID for macOS,
+# and a winget ID or Microsoft Store ID for Windows. Leave them out for an OS
+# that the app isn't on. Find more with `brew search`, `mas search` and
+# `winget search`.
 desktopApps = [
     # Bitwarden's Safari extension only comes with its Mac App Store app
     { name = "Bitwarden", mas = 1352778147, winget = "Bitwarden.Bitwarden" },
@@ -10,8 +10,6 @@ desktopApps = [
     { name = "Docker Desktop", cask = "docker-desktop", winget = "Docker.DockerDesktop" },
     { name = "DockDoor", cask = "dockdoor" },
     { name = "Ghostty", cask = "ghostty" },
-    # Lets snacks.nvim show images other than PNGs in Neovim
-    { name = "ImageMagick", formula = "imagemagick" },
     { name = "LinearMouse", cask = "linearmouse" },
     { name = "Maccy", cask = "maccy" },
     { name = "Microsoft To Do", mas = 1274495053, msstore = "9NBLGGH5R558" },
