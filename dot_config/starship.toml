@@ -131,8 +131,8 @@ ssh_symbol = " "
 [java]
 symbol = " "
 
-[jj_bookmark]
-symbol = " "
+# The preset's [jj_bookmark] is left out: Starship before 1.27 warns that it's
+# an unknown key
 
 [julia]
 symbol = " "
