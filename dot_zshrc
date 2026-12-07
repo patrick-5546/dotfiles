@@ -129,3 +129,9 @@ eval "$(zoxide init zsh)"
 
 # Prompt
 eval "$(starship init zsh)"
+
+# Machine-specific settings, kept out of the dotfiles. Last, so they can
+# override anything above
+if [[ -r $HOME/.zshrc.local ]]; then
+    source $HOME/.zshrc.local
+fi
