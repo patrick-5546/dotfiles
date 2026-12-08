@@ -28,7 +28,7 @@ seven_day_pace=$(j '.rate_limits.seven_day.resets_at as $end | (now | strflocalt
 rst=$'\033[0m'
 c_host=$'\033[36m'; c_model=$'\033[34m'  # cyan, blue
 c_dir=$'\033[33m';  c_git=$'\033[32m'    # yellow, green
-c_ctx=$'\033[35m';  c_limits=$'\033[37m' # magenta, white: Tokyo Night's dimmer foreground
+c_ctx=$'\033[35m';  c_limits=$'\033[97m' # magenta, bright white: Claude Code dims plain white
 c_warn=$'\033[33m'; c_over=$'\033[31m'   # yellow, red
 sep=$'\033[90m'" | ${rst}"              # bright black: Tokyo Night's comment gray
 
