@@ -1,8 +1,17 @@
 # The dotfiles' git settings. git reads ~/.gitconfig after this file, and
 # git config --global writes there, so tools' settings stay out of the dotfiles
 [user]
-    email = pcreighton429@gmail.com
     name = Patrick Creighton
+    # The email comes from the repo's remote: github.gitconfig for GitHub, and
+    # ~/.gitconfig for others. Without one, git refuses to commit rather than
+    # guess
+    useConfigOnly = true
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+    path = github.gitconfig
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/**"]
+    path = github.gitconfig
+[includeIf "hasconfig:remote.*.url:git@github.com:**"]
+    path = github.gitconfig
 [push]
     autoSetupRemote = true
 [pull]
