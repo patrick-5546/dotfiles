@@ -26,6 +26,7 @@ install-desktop-apps-macos.sh
 .claude/hooks
 .config/btop
 .config/zsh
+.copilot
 .hushlogin
 .tmux.conf
 .zshenv
