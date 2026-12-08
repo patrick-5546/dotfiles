@@ -10,6 +10,8 @@ desktopApps = [
     { name = "Docker Desktop", cask = "docker-desktop", winget = "Docker.DockerDesktop" },
     { name = "DockDoor", cask = "dockdoor" },
     { name = "Ghostty", cask = "ghostty" },
+    # Makes clicks on background Ghostty and Safari windows land: dot_hammerspoon
+    { name = "Hammerspoon", cask = "hammerspoon" },
     { name = "LinearMouse", cask = "linearmouse" },
     { name = "Maccy", cask = "maccy" },
     { name = "Microsoft To Do", mas = 1274495053, msstore = "9NBLGGH5R558" },
