@@ -1,0 +1,7 @@
+{
+  "name": "Tokyo Night",
+  "base": "dark-ansi",
+  "overrides": {
+    "selectionBg": "#283457"
+  }
+}
