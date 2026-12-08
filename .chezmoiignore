@@ -23,6 +23,7 @@ install-desktop-apps-macos.sh
 
 # unix files
 {{ if eq .chezmoi.os "windows" -}}
+.claude/hooks
 .config/btop
 .config/zsh
 .hushlogin
