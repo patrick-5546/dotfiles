@@ -27,14 +27,33 @@ end
 -- Global, or garbage collection stops the tap
 ClickThrough = hs.eventtap.new({ hs.eventtap.event.types.leftMouseDown }, function(event)
     local point = event:location()
-    local element = hs.axuielement.systemElementAtPosition(point)
-    local app = element and hs.application.applicationForPID(element:pid())
-    local role = app and apps[app:bundleID()]
-    if role and not app:isFrontmost() and inRole(element, role) then
-        hs.timer.doAfter(0.05, function()
-            hs.eventtap.leftClick(point)
+    local front = hs.application.frontmostApplication()
+    local frontPID = front and front:pid()
+    -- Looking up the element can be slow, so do it after letting the click go
+    hs.timer.doAfter(0, function()
+        local element = hs.axuielement.systemElementAtPosition(point)
+        local pid = element and element:pid()
+        local app = pid and pid ~= frontPID and hs.application.applicationForPID(pid)
+        local role = app and apps[app:bundleID()]
+        if not (role and inRole(element, role)) then
+            return
+        end
+        -- Click as soon as the app is in front, or give up after half a second
+        local tries = 0
+        local timer
+        timer = hs.timer.doEvery(0.005, function()
+            tries = tries + 1
+            if app:isFrontmost() then
+                timer:stop()
+                -- Not hs.eventtap.leftClick, which holds the button for 200 ms
+                local types = hs.eventtap.event.types
+                hs.eventtap.event.newMouseEvent(types.leftMouseDown, point):post()
+                hs.eventtap.event.newMouseEvent(types.leftMouseUp, point):post()
+            elseif tries >= 100 then
+                timer:stop()
+            end
         end)
-    end
+    end)
     return false
 end)
 ClickThrough:start()
