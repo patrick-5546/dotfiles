@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env zsh
 # Claude Code Notification/Stop hook: a desktop notification through the
 # terminal (OSC 777), which Ghostty shows, so it works the same locally and
 # over SSH. In tmux, the sequence goes to Claude's pane wrapped for

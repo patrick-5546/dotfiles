@@ -64,8 +64,10 @@ for os in linux darwin windows; do
 done
 
 echo "# files that aren't templates"
-git ls-files -z '*.sh' | xargs -0 shellcheck
-for file in dot_zshenv dot_zshrc dot_config/zsh/*.zsh; do
+# zsh scripts get zsh -n instead of shellcheck, which doesn't support zsh
+zsh_scripts=(dot_claude/hooks/executable_notify.sh)
+git ls-files -z '*.sh' "${zsh_scripts[@]/#/:!:}" | xargs -0 shellcheck
+for file in dot_zshenv dot_zshrc dot_config/zsh/*.zsh "${zsh_scripts[@]}"; do
     zsh -n "$file"
 done
 for file in $(git ls-files '*.ps1'); do
