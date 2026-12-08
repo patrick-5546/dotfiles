@@ -1,8 +1,9 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* Sets only the status line and, outside Windows, the notification hook (hooks/notify.sh), since Claude Code writes
-       its other settings to this file. Adds the hook beside any others rather than replacing them. Leaves the file as
-       it is when nothing needs changing, since rewriting it sorts the keys */ -}}
+{{- /* Sets only the status line, the theme and, outside Windows, the notification hook (hooks/notify.sh), since Claude
+       Code writes its other settings to this file. Adds the hook beside any others rather than replacing them. Leaves
+       the file as it is when nothing needs changing, since rewriting it sorts the keys */ -}}
 {{- $statusLine := dict "type" "command" "command" "bash ~/.claude/statusline.sh" -}}
+{{- $theme := "custom:dark-ansi-tokyonight" -}}
 {{- $notify := "~/.claude/hooks/notify.sh 2>/dev/null || true" -}}
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin | trim -}}
@@ -11,6 +12,12 @@
 {{- $changed := false -}}
 {{- if ne (toJson (get $settings "statusLine")) (toJson $statusLine) -}}
 {{-   $_ := set $settings "statusLine" $statusLine -}}
+{{-   $changed = true -}}
+{{- end -}}
+{{- /* The theme (themes/dark-ansi-tokyonight.json) extends dark-ansi, so it replaces that or no theme, and leaves
+       any other theme picked with /theme */ -}}
+{{- if eq (get $settings "theme" | default "dark-ansi") "dark-ansi" -}}
+{{-   $_ := set $settings "theme" $theme -}}
 {{-   $changed = true -}}
 {{- end -}}
 {{- if ne .chezmoi.os "windows" -}}
