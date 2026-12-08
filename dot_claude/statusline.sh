@@ -18,11 +18,12 @@ seven_day=$(j '.rate_limits.seven_day.used_percentage')
 rst=$'\033[0m'
 c_host=$'\033[36m'; c_model=$'\033[34m'  # cyan, blue
 c_dir=$'\033[33m';  c_git=$'\033[32m'    # yellow, green
+c_ctx=$'\033[35m';  c_limits=$'\033[90m' # magenta, bright black
 sep=$'\033[90m'" | ${rst}"              # bright black: Tokyo Night's comment gray
 
-# A labelled percentage: magenta, then yellow from 70% and red from 90% as it runs out
+# A labeled percentage in its color, then yellow from 70% and red from 90% as it runs out
 level() {
-  local p c=$'\033[35m'
+  local p c=$3
   p=$(printf '%.0f' "$2" 2>/dev/null) || return
   [ "$p" -ge 70 ] && c=$'\033[33m'
   [ "$p" -ge 90 ] && c=$'\033[31m'
@@ -50,12 +51,13 @@ if [ -n "$cwd" ]; then
   [ -n "$branch" ] && add "${c_git}${branch}${rst}"
 fi
 
-[ -n "$pct" ] && add "$(level ctx "$pct")"
+[ -n "$pct" ] && add "$(level ctx "$pct" "$c_ctx")"
 
-# Usage limits, which Claude Code sends only on plans that have them
+# Usage limits, which Claude Code sends only on plans that have them. Gray until they're high, since they're for
+# the whole account rather than this session
 limits=""
-[ -n "$five_hour" ] && limits=$(level 5h "$five_hour")
-[ -n "$seven_day" ] && limits="${limits:+$limits }$(level 7d "$seven_day")"
+[ -n "$five_hour" ] && limits=$(level 5h "$five_hour" "$c_limits")
+[ -n "$seven_day" ] && limits="${limits:+$limits }$(level 7d "$seven_day" "$c_limits")"
 add "$limits"
 
 [ -n "$out" ] && printf '%s\n' "$out"
