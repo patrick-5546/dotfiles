@@ -76,10 +76,3 @@ function git_main_branch {
     }
     'master'
 }
-
-# The current branch, or the commit when HEAD is detached
-function git_current_branch {
-    $ref = git symbolic-ref --quiet --short HEAD 2> $null
-    if ($LASTEXITCODE -ne 0) { $ref = git rev-parse --short HEAD 2> $null }
-    $ref
-}

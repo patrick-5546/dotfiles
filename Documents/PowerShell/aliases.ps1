@@ -56,10 +56,6 @@ function gmom {
     git merge "origin/$(git_main_branch)" --no-edit @args
 }
 
-function gpsup {
-    git push --set-upstream origin "$(git_current_branch)" @args
-}
-
 function grbom {
     git rebase "origin/$(git_main_branch)" @args
 }
