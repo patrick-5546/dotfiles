@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "Notification": [
+      { "type": "command", "bash": "~/.claude/hooks/notify.sh copilot 2>/dev/null || true", "timeoutSec": 10 }
+    ],
+    "Stop": [
+      { "type": "command", "bash": "~/.claude/hooks/notify.sh copilot 2>/dev/null || true", "timeoutSec": 10 }
+    ]
+  }
+}
