@@ -3,7 +3,8 @@
 # through the terminal (OSC 777), which Ghostty shows, so it works the same
 # locally and over SSH. In tmux, the sequence goes to the agent's pane wrapped
 # for passthrough, which needs `allow-passthrough all` so it reaches Ghostty
-# from a hidden window. Skips the notification when you're already looking at
+# from a hidden window, or to the pane a terminal shows when no terminal shows
+# the agent's session. Skips the notification when you're already looking at
 # the agent's pane.
 #
 # Copilot CLI passes `copilot` as the argument. It runs the hook under Claude
@@ -96,31 +97,34 @@ title=${${title//[[:cntrl:]]/ }//;/,}
 osc=$'\e]777;notify;'"$title;$msg"$'\a'
 
 if [[ -n $TMUX_PANE ]]; then
-  # Quiet when the agent's window is showing in a terminal that has focus.
-  # tmux knows about focus through focus-events
-  looking=$(tmux display -p -t "$TMUX_PANE" \
-    '#{&&:#{window_active},#{m:*focused*,#{client_flags}}}' 2>/dev/null)
-  [[ $looking == 1 ]] && exit 0
-  tty=$(tmux display -p -t "$TMUX_PANE" '#{pane_tty}' 2>/dev/null)
-  [[ -w $tty ]] || exit 0
-  # Ghostty doesn't show notifications from the tab you're in, so when the
-  # terminal has focus but the agent's window is hidden, tell tmux instead: a
-  # message in the status line, and a bell that marks the window until you
-  # visit it
-  focused=$(tmux display -p -t "$TMUX_PANE" '#{m:*focused*,#{client_flags}}' 2>/dev/null)
-  if [[ $focused == 1 ]]; then
-    tmux display-message -d 5000 -t "$TMUX_PANE" "$title: ${msg//\#/##}" 2>/dev/null
-    print -rn -- $'\a' >"$tty"
+  read -r sess win tty <<<$(tmux display -p -t "$TMUX_PANE" '#{session_id} #{window_id} #{pane_tty}' 2>/dev/null)
+  [[ -n $sess ]] || exit 0
+  # The terminals, used last first: the session and window each shows, whether
+  # it has focus, which tmux knows through focus-events, and the pane it shows
+  clients=$(tmux list-clients -F '#{client_activity} #{session_id} #{window_id} #{m:*focused*,#{client_flags}} #{client_name} #{pane_tty}' 2>/dev/null | sort -rn)
+  # Quiet when a terminal that has focus shows the agent's window
+  awk -v w="$win" '$3 == w && $4 == 1 {f = 1} END {exit !f}' <<<"$clients" && exit 0
+  # Tell a terminal showing the agent's session, else the one used last
+  read -r _ csess _ cfocused cname ctty <<<$(awk -v s="$sess" '$2 == s {print; exit}' <<<"$clients"; print -r -- "${clients%%$'\n'*}")
+  [[ -n $cname ]] || exit 0
+  # Ghostty doesn't show notifications from the tab you're in, so when that
+  # terminal has focus, tell tmux instead: a message in its status line, and a
+  # bell that marks the agent's window until you visit it
+  if [[ $cfocused == 1 ]]; then
+    tmux display-message -c "$cname" -d 5000 "$title: ${msg//\#/##}" 2>/dev/null
+    [[ -w $tty ]] && print -rn -- $'\a' >"$tty"
     exit 0
   fi
+  # From the agent's pane when the terminal shows its session, else from the
+  # pane the terminal shows, since tmux drops it from a session no terminal shows
+  [[ $csess == "$sess" ]] || tty=$ctty
+  [[ -w $tty ]] || exit 0
   # tmux passthrough: wrap in DCS and double each ESC inside
   esc=$'\e'
   print -rn -- "${esc}Ptmux;${osc//$esc/$esc$esc}${esc}\\" >"$tty"
-  # tmux shows this pane when a terminal showing its session gets focus back
-  # (client-focus-in in ~/.tmux.conf). Only such a terminal gets the
-  # notification, so with none, there's nothing to come back to
-  [[ $(tmux display -p -t "$TMUX_PANE" '#{session_attached}' 2>/dev/null) == 0 ]] ||
-    tmux set -t "$TMUX_PANE" @notify-pane "$TMUX_PANE" 2>/dev/null
+  # Coming back to a terminal showing that session shows the agent's pane
+  # (client-focus-in in ~/.tmux.conf)
+  tmux set -t "$csess" @notify-pane "$TMUX_PANE" 2>/dev/null
 else
   print -rn -- "$osc" >/dev/tty
 fi
