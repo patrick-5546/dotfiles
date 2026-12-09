@@ -117,8 +117,8 @@ if [[ -n $TMUX_PANE ]]; then
   esc=$'\e'
   print -rn -- "${esc}Ptmux;${osc//$esc/$esc$esc}${esc}\\" >"$tty"
   # tmux shows this pane when the terminal gets focus back (client-focus-in in
-  # ~/.tmux.conf)
-  tmux set -t "$TMUX_PANE" @notify-pane "$TMUX_PANE" 2>/dev/null
+  # ~/.tmux.conf), from any session
+  tmux set -g @notify-pane "$TMUX_PANE" 2>/dev/null
 else
   print -rn -- "$osc" >/dev/tty
 fi
