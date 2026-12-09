@@ -116,9 +116,11 @@ if [[ -n $TMUX_PANE ]]; then
   # tmux passthrough: wrap in DCS and double each ESC inside
   esc=$'\e'
   print -rn -- "${esc}Ptmux;${osc//$esc/$esc$esc}${esc}\\" >"$tty"
-  # tmux shows this pane when the terminal gets focus back (client-focus-in in
-  # ~/.tmux.conf), from any session
-  tmux set -g @notify-pane "$TMUX_PANE" 2>/dev/null
+  # tmux shows this pane when a terminal showing its session gets focus back
+  # (client-focus-in in ~/.tmux.conf). Only such a terminal gets the
+  # notification, so with none, there's nothing to come back to
+  [[ $(tmux display -p -t "$TMUX_PANE" '#{session_attached}' 2>/dev/null) == 0 ]] ||
+    tmux set -t "$TMUX_PANE" @notify-pane "$TMUX_PANE" 2>/dev/null
 else
   print -rn -- "$osc" >/dev/tty
 fi
