@@ -1,3 +1,6 @@
+-- No menu bar icon. Open Hammerspoon again to get its console and preferences
+hs.menuIcon(false)
+
 -- Click-through: a click on a background window of these apps both brings it
 -- to the front and lands where you clicked, as on Windows. macOS uses up the
 -- first press to activate the window, so this presses again once it's in

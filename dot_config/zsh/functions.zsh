@@ -32,6 +32,24 @@ function git_main_branch() {
   echo master
 }
 
+# The macOS settings that change while it waits, each after its domain, to find
+# the key that a setting writes
+function defaults_diff() {
+  local before=$(mktemp) after=$(mktemp)
+  _defaults_dump >$before
+  read -s '?Change the setting, then press Enter'
+  echo
+  _defaults_dump >$after
+  diff $before $after
+  rm -f $before $after
+}
+
+function _defaults_dump() {
+  { defaults read; defaults -currentHost read } 2>/dev/null |
+    awk '/^    [^ }]/ { domain = $0; sub(/ = .*/, "", domain); sub(/^ +/, "", domain) }
+         { line = $0; sub(/^ +/, "", line); print domain ": " line }'
+}
+
 # yazi
 function yy() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"

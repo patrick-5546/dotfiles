@@ -18,7 +18,9 @@ install-packages-windows.ps1
 {{ if ne .chezmoi.os "darwin" -}}
 .config/ghostty
 .hammerspoon
+Library
 install-desktop-apps-macos.sh
+set-defaults-macos.sh
 {{- end }}
 
 # unix files

@@ -27,6 +27,10 @@ The files I think are most notable are listed below:
     lockfile: [`dot_config/mise`](./dot_config/mise)
   - Desktop apps are listed once for macOS and Windows:
     [`.chezmoidata/desktop-apps.toml`](./.chezmoidata/desktop-apps.toml)
+  - The macOS settings, and the desktop apps', that differ from their defaults are set with `defaults`:
+    [`run_onchange_after_set-defaults-macos.sh.tmpl`](./run_onchange_after_set-defaults-macos.sh.tmpl). Find the key
+    that a setting writes with `defaults_diff`. The apps still ask for their permissions, such as Accessibility, when
+    you first open them
 - Encryption: files with sensitive information are
   [encrypted](https://www.chezmoi.io/user-guide/frequently-asked-questions/encryption/) with age
 - CI: lints the templates for each OS, the Markdown and the workflow, and checks that the Vim configuration loads in
