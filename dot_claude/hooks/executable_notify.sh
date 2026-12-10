@@ -23,6 +23,10 @@ transcript=$(jq -r '.transcript_path // empty' <<<"$input")
 # later, so skip it
 [[ $type == idle_prompt ]] && exit 0
 [[ $event == Notification && $msg == *"waiting for your input"* ]] && exit 0
+# A turn that ends while sub-agents or workflows run isn't the end: each wakes
+# the agent when it finishes, and the last turn notifies. Shells and monitors
+# don't count, since a server or a watcher can outlast the work
+[[ $event == Stop ]] && jq -e 'any(.background_tasks[]?; .type == "subagent" or .type == "workflow")' <<<"$input" >/dev/null && exit 0
 
 if [[ $app == copilot ]]; then
   # Background agents and shells finishing: Copilot reads their results in a
