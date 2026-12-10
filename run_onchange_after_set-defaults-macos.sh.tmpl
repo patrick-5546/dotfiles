@@ -1,0 +1,95 @@
+#!/bin/bash
+# Sets the macOS settings, and the desktop apps' settings, that differ from
+# their defaults. chezmoi runs this after applying files, and again whenever it
+# changes. Removing a line doesn't undo its setting. Keyboard and trackpad
+# settings take effect after you log out, and apps read theirs when they start.
+set -euo pipefail
+
+printf "\n# Set the macOS settings\n"
+
+# System Settings > Desktop & Dock
+defaults write com.apple.dock autohide -bool true
+# Show the hidden Dock 0.1 s after the pointer reaches it, instead of 0.5 s,
+# without sliding it in. These have no control in System Settings
+defaults write com.apple.dock autohide-delay -float 0.1
+defaults write com.apple.dock autohide-time-modifier -float 0
+defaults write com.apple.dock mineffect -string scale
+defaults write com.apple.dock minimize-to-application -bool true
+defaults write com.apple.dock show-recents -bool false
+# Rectangle maximizes the window on a double-click on its title bar, and snaps
+# windows dragged to the screen's edges, instead of macOS
+defaults write -g AppleActionOnDoubleClick -string None
+defaults write com.apple.WindowManager EnableTilingByEdgeDrag -bool false
+defaults write com.apple.WindowManager EnableTopTilingByEdgeDrag -bool false
+defaults write com.apple.WindowManager EnableTilingOptionAccelerator -bool false
+defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
+defaults write com.apple.dock mru-spaces -bool false
+# The bottom-right hot corner shows the desktop, without a modifier key
+defaults write com.apple.dock wvous-br-corner -int 4
+defaults write com.apple.dock wvous-br-modifier -int 0
+
+# System Settings > Keyboard: the fastest key repeat, after the shortest delay
+defaults write -g KeyRepeat -int 2
+defaults write -g InitialKeyRepeat -int 15
+defaults write -g NSAutomaticCapitalizationEnabled -bool false
+defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
+defaults write -g WebAutomaticSpellingCorrectionEnabled -bool false
+
+# System Settings > Trackpad: tap to click
+defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+defaults -currentHost write -g com.apple.mouse.tapBehavior -int 1
+
+# Finder: new windows show the home folder (PfHm), searches look in the current
+# folder (SCcf), and folders are listed (Nlsv)
+defaults write com.apple.finder NewWindowTarget -string PfHm
+defaults write com.apple.finder ShowRecentTags -bool false
+defaults write -g AppleShowAllExtensions -bool true
+defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
+defaults write com.apple.finder _FXSortFoldersFirst -bool true
+defaults write com.apple.finder FXDefaultSearchScope -string SCcf
+defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
+defaults write com.apple.finder ShowPathbar -bool true
+defaults write com.apple.finder ShowStatusBar -bool true
+
+# TextEdit: plain text, in a new window instead of the file browser
+defaults write com.apple.TextEdit RichText -bool false
+defaults write com.apple.TextEdit NSShowAppCentricOpenPanelInsteadOfUntitledFile -bool false
+{{- if .apps }}
+
+printf "\n# Set the desktop apps' settings\n"
+# The apps hide their menu bar icons. Open an app again to get its settings, or
+# press ⇧⌘C and then ⌘, for Maccy's. Hammerspoon hides its icon in its init.lua
+
+defaults write com.knollsoft.Rectangle hideMenubarIcon -bool true
+# Rectangle adds itself to the login items when it starts
+defaults write com.knollsoft.Rectangle launchOnLogin -bool true
+# A double-click on a title bar maximizes the window, and another restores it
+defaults write com.knollsoft.Rectangle doubleClickTitleBar -int 3
+defaults write com.knollsoft.Rectangle repeatedMaximizeRestoresPrevious -bool true
+# How near an edge, in points, a dragged window snaps, instead of 5. These have
+# no control in Rectangle's settings
+defaults write com.knollsoft.Rectangle snapEdgeMarginTop -float 50
+defaults write com.knollsoft.Rectangle snapEdgeMarginBottom -float 20
+defaults write com.knollsoft.Rectangle snapEdgeMarginLeft -float 20
+defaults write com.knollsoft.Rectangle snapEdgeMarginRight -float 20
+
+defaults write org.p0deje.Maccy pasteByDefault -bool true
+defaults write org.p0deje.Maccy showInStatusBar -bool false
+
+defaults write com.ethanbills.DockDoor showMenuBarIcon -bool false
+defaults write com.ethanbills.DockDoor showWindowsFromCurrentSpaceOnlyInSwitcher -bool true
+
+# On its first start, LinearMouse replaces menuBarVisibilityMode with what
+# showInMenuBar says, so set both. The mode is stored as JSON
+defaults write com.lujjjh.LinearMouse showInMenuBar -bool false
+defaults write com.lujjjh.LinearMouse menuBarVisibilityMode -string '"never"'
+{{- end }}
+
+# The Dock and Finder read their settings when they start. A fresh machine may
+# not have started them yet
+for app in Dock Finder; do
+    if pgrep -xq "$app"; then
+        killall "$app"
+    fi
+done

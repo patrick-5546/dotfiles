@@ -61,6 +61,10 @@ AppData/Local/nvim/init.vim
 .local/bin/lf
 .local/bin/starship
 
+# LinearMouse's old config, with a scheme for each mouse. It reads the one in
+# Library/Application Support/linearmouse first, which covers every mouse
+.config/linearmouse
+
 # Vim's copy of vim-tmux-navigator, which .vimrc replaces with its own tmux
 # navigation. Neovim installs its own copy with lazy.nvim
 .vim/pack/plugins/start/vim-tmux-navigator
