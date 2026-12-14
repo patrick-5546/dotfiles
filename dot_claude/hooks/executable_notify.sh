@@ -27,6 +27,13 @@ transcript=$(jq -r '.transcript_path // empty' <<<"$input")
 # the agent when it finishes, and the last turn notifies. Shells and monitors
 # don't count, since a server or a watcher can outlast the work
 [[ $event == Stop ]] && jq -e 'any(.background_tasks[]?; .type == "subagent" or .type == "workflow")' <<<"$input" >/dev/null && exit 0
+# Nor is one that ends with input queued for the next turn, such as the result
+# of an agent that finished as the turn ended, which background_tasks no longer
+# lists. Claude Code records its queue in the transcript, which it writes out
+# before the hook runs
+[[ $event == Stop ]] && tail -n 200 "$transcript" 2>/dev/null | grep -F '"type":"queue-operation"' |
+  jq -ne 'reduce inputs.operation as $op (0; if $op == "enqueue" then . + 1
+    elif $op == "dequeue" or $op == "remove" then . - 1 elif $op == "popAll" then 0 else . end) > 0' >/dev/null && exit 0
 
 if [[ $app == copilot ]]; then
   # Background agents and shells finishing: Copilot reads their results in a
