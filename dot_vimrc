@@ -426,7 +426,7 @@ if 1
 
 
   " Ctrl+H, J, K and L move between windows and, past the edge, tmux panes, and Ctrl+\ to the
-  " previous one, like vim-tmux-navigator, which Neovim uses. dot_tmux.conf sends them to Vim. If
+  " previous one, like vim-tmux-navigator, which Neovim uses. tmux.conf sends them to Vim. If
   " the plugin is installed anyway, it does this instead
   if empty(globpath(&packpath, 'pack/*/start/vim-tmux-navigator'))
     let s:tmux_last_pane = 0
@@ -649,7 +649,7 @@ if 1
 
 
   " Yanks reach the terminal's clipboard with OSC 52 when Vim can't reach the system clipboard,
-  " as over SSH. dot_tmux.conf passes them on
+  " as over SSH. tmux.conf passes them on
   function! s:osc52_yank() abort
     if v:event.operator !=# 'y' || index(['', '+', '*'], v:event.regname) < 0
       return

@@ -68,3 +68,9 @@ AppData/Local/nvim/init.vim
 # Vim's copy of vim-tmux-navigator, which .vimrc replaces with its own tmux
 # navigation. Neovim installs its own copy with lazy.nvim
 .vim/pack/plugins/start/vim-tmux-navigator
+
+# Configs that moved to ~/.config. tmux would still read ~/.tmux.conf first.
+# ~/.tmux itself stays: tmux-resurrect saves sessions in it if it exists
+.tmux.conf
+.tmux/plugins
+.hammerspoon

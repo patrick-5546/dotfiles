@@ -134,7 +134,7 @@ if [[ -n $TMUX_PANE ]]; then
   esc=$'\e'
   print -rn -- "${esc}Ptmux;${osc//$esc/$esc$esc}${esc}\\" >"$tty"
   # Coming back to a terminal showing that session shows the agent's pane
-  # (client-focus-in in ~/.tmux.conf)
+  # (client-focus-in in ~/.config/tmux/tmux.conf)
   tmux set -t "$csess" @notify-pane "$TMUX_PANE" 2>/dev/null
 else
   print -rn -- "$osc" >/dev/tty
