@@ -10,7 +10,7 @@
 # - Add or change a tool with `mise use -g TOOL[@VERSION]`, and update the tools
 #   with `mise upgrade`. Both keep these comments and update mise.lock. After
 #   editing this file by hand, update mise.lock with `mise lock --global`. Then
-#   save the changes with `chezmoi re-add ~/.config/mise`, and commit them.
+#   save the changes with `chezmoi add ~/.config/mise`, and commit them.
 # - Run a tool once without adding it with `mise exec TOOL@VERSION -- COMMAND`.
 #
 # See https://mise.jdx.dev/configuration.html
@@ -67,6 +67,9 @@ lsd = "latest"
 make = { version = "latest", os = ["macos"] }
 neovim = "latest"
 node = "lts"
+# mmdc, which snacks.nvim draws Mermaid diagrams with. Puppeteer's build script
+# downloads the headless Chrome it needs to ~/.cache/puppeteer
+"npm:@mermaid-js/mermaid-cli" = { version = "latest", os = ["macos"], allow_builds = ["puppeteer"], trust_policy_excludes = ["chromium-bidi@157.0.8090-0"] }
 ripgrep = "latest"
 starship = "latest"
 # mise skips tmux on Windows, which it has no builds for

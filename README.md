@@ -96,7 +96,7 @@ The files I think are most notable are listed below:
     ```text
     chezmoi update                 # pull and apply the latest changes
     mise upgrade                   # upgrade the tools, which updates mise.lock
-    chezmoi re-add ~/.config/mise  # save mise.lock, then commit and push it
+    chezmoi add ~/.config/mise     # save mise.lock, then commit and push it
     chezmoi upgrade                # upgrade chezmoi
     ```
 
