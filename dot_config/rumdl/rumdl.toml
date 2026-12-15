@@ -1,5 +1,7 @@
 # For Markdown in projects without rumdl settings of their own
 
 [global]
-# Most projects' Markdown doesn't wrap at rumdl's 80 columns
-disable = ["MD013"]
+disable = [
+  "MD013", # Most projects' Markdown doesn't wrap at rumdl's 80 columns
+  "MD034", # GitHub's Markdown links bare URLs and emails, and formatting would wrap them in <>
+]
