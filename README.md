@@ -18,7 +18,7 @@ The files I think are most notable are listed below:
   - Loads without errors in any Vim from 7.4 on, even the vi of minimal installs, which lacks scripting
   - Copy it to machines without the dotfiles with
     `curl -fsSL https://raw.githubusercontent.com/patrick-5546/dotfiles/main/dot_vimrc -o ~/.vimrc`
-- Tmux configuration: [`dot_tmux.conf`](./dot_tmux.conf)
+- Tmux configuration: [`dot_config/tmux`](./dot_config/tmux)
   - Integrated with Neovim and Vim: uses the same theme, seamless navigation between tmux and their splits
   - Plugins are installed with [tpm](https://github.com/tmux-plugins/tpm) whenever the configuration changes
 - Installation scripts: improve and standardize the CLI across operating systems. chezmoi reruns each one only when
@@ -28,8 +28,8 @@ The files I think are most notable are listed below:
   - Desktop apps are listed once for macOS and Windows:
     [`.chezmoidata/desktop-apps.toml`](./.chezmoidata/desktop-apps.toml)
   - The macOS settings, and the desktop apps', that differ from their defaults are set with `defaults`:
-    [`run_onchange_after_set-defaults-macos.sh.tmpl`](./run_onchange_after_set-defaults-macos.sh.tmpl). The apps
-    still ask for their permissions, such as Accessibility, when you first open them
+    [`run_onchange_after_set-defaults-macos.sh.tmpl`](./.chezmoiscripts/run_onchange_after_set-defaults-macos.sh.tmpl).
+    The apps still ask for their permissions, such as Accessibility, when you first open them
 - Encryption: files with sensitive information are
   [encrypted](https://www.chezmoi.io/user-guide/frequently-asked-questions/encryption/) with age
 - CI: lints the templates for each OS, the Markdown and the workflow, and checks that the Vim configuration loads in
@@ -103,8 +103,8 @@ The files I think are most notable are listed below:
     - If chezmoi says that the config file template has changed, run `chezmoi init --apply`. It asks only the
       questions you haven't answered yet
     - mise updates itself once a week. Like `mise upgrade`, it skips releases from the last 7 days
-    - Update the tmux plugins with `~/.tmux/plugins/tpm/bin/update_plugins all`, since `chezmoi apply` only installs
-      them
+    - Update the tmux plugins with `~/.config/tmux/plugins/tpm/bin/update_plugins all`, since `chezmoi apply` only
+      installs them
     - To roll back an upgrade, revert its commit in the source directory (`chezmoi cd`) and run `chezmoi apply`
     - Upgrade everything else with the OS's package managers: `sudo apt upgrade` on Ubuntu, `brew upgrade` and the
       App Store on macOS, and winget or UniGetUI on Windows

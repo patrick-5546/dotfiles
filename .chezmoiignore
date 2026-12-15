@@ -8,47 +8,47 @@ reference_dotfiles
 # windows files
 {{ if ne .chezmoi.os "windows" -}}
 Documents
-decrypt-private-key-windows.ps1
-install-cli-tools-windows.ps1
-install-desktop-apps-windows.ps1
-install-packages-windows.ps1
+.chezmoiscripts/decrypt-private-key-windows.ps1
+.chezmoiscripts/install-cli-tools-windows.ps1
+.chezmoiscripts/install-desktop-apps-windows.ps1
+.chezmoiscripts/install-packages-windows.ps1
 {{- end }}
 
 # macOS files
 {{ if ne .chezmoi.os "darwin" -}}
 .config/ghostty
-.hammerspoon
+.config/hammerspoon
 .homebrew
 Library
-install-desktop-apps-macos.sh
-set-defaults-macos.sh
+.chezmoiscripts/install-desktop-apps-macos.sh
+.chezmoiscripts/set-defaults-macos.sh
 {{- end }}
 
 # unix files
 {{ if eq .chezmoi.os "windows" -}}
 .claude/hooks
 .config/btop
+.config/tmux
 .config/zsh
 .copilot
 .hushlogin
-.tmux.conf
 .zshenv
 .zshrc
-decrypt-private-key-unix.sh
-install-cli-tools-unix.sh
-install-packages-unix.sh
-install-tmux-plugins-unix.sh
+.chezmoiscripts/decrypt-private-key-unix.sh
+.chezmoiscripts/install-cli-tools-unix.sh
+.chezmoiscripts/install-packages-unix.sh
+.chezmoiscripts/install-tmux-plugins-unix.sh
 {{- end }}
 
 # encrypted files
 {{ if not .encryption -}}
 .ssh
-decrypt-private-key-unix.sh
-decrypt-private-key-windows.ps1
+.chezmoiscripts/decrypt-private-key-unix.sh
+.chezmoiscripts/decrypt-private-key-windows.ps1
 {{- end }}
 
 # desktop apps
 {{ if not .apps -}}
-install-desktop-apps-macos.sh
-install-desktop-apps-windows.ps1
+.chezmoiscripts/install-desktop-apps-macos.sh
+.chezmoiscripts/install-desktop-apps-windows.ps1
 {{- end }}

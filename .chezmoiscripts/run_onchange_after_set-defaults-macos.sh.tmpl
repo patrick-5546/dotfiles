@@ -55,6 +55,10 @@ defaults write com.apple.finder ShowStatusBar -bool true
 # TextEdit: plain text, in a new window instead of the file browser
 defaults write com.apple.TextEdit RichText -bool false
 defaults write com.apple.TextEdit NSShowAppCentricOpenPanelInsteadOfUntitledFile -bool false
+
+# Hammerspoon's config is in ~/.config, rather than ~/.hammerspoon. Set even
+# without the desktop apps, since chezmoi applies the config either way
+defaults write org.hammerspoon.Hammerspoon MJConfigFile -string "$HOME/.config/hammerspoon/init.lua"
 {{- if .apps }}
 
 printf "\n# Set the desktop apps' settings\n"
