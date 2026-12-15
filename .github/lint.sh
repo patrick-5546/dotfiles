@@ -65,7 +65,7 @@ done
 
 echo "# files that aren't templates"
 # zsh scripts get zsh -n instead of shellcheck, which doesn't support zsh
-zsh_scripts=(dot_claude/hooks/executable_notify.sh)
+zsh_scripts=(private_dot_claude/hooks/executable_notify.sh)
 git ls-files -z '*.sh' "${zsh_scripts[@]/#/:!:}" | xargs -0 shellcheck
 for file in dot_zshenv dot_zshrc dot_config/zsh/*.zsh "${zsh_scripts[@]}"; do
     zsh -n "$file"
