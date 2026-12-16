@@ -7,9 +7,6 @@ Set-Alias e Invoke-Exit
 Set-Alias g git
 Set-Alias less 'C:\Program Files\Git\usr\bin\less.exe'
 Set-Alias lg lazygit
-# The aliases below already exist
-#Set-Alias md mkdir
-#Set-Alias rd rmdir
 
 function cad {
     chezmoi add @args

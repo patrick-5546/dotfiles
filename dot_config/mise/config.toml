@@ -1,23 +1,9 @@
-# Tools that mise (https://mise.jdx.dev) installs. chezmoi applies this file and
-# mise.lock to ~/.config/mise, and the run_onchange_after_install-cli-tools
-# scripts install the tools whenever either changes.
-#
-# - `mise activate` in .zshrc and the PowerShell profile puts the versions in
-#   mise.lock on PATH.
-# - mise.lock pins the version, URL and checksum of each tool, so that every
-#   machine installs the same builds. The install scripts only install what it
-#   lists (`mise install --locked`).
-# - Add or change a tool with `mise use -g TOOL[@VERSION]`, and update the tools
-#   with `mise upgrade`. Both keep these comments and update mise.lock. After
-#   editing this file by hand, update mise.lock with `mise lock --global`. Then
-#   save the changes with `chezmoi add ~/.config/mise`, and commit them.
-# - Run a tool once without adding it with `mise exec TOOL@VERSION -- COMMAND`.
-#
-# See https://mise.jdx.dev/configuration.html
+# Tools that mise (https://mise.jdx.dev) installs, at the versions in mise.lock.
+# Add or change one with `mise use -g TOOL[@VERSION]`, which keeps these comments
+# and updates mise.lock. After editing this file by hand, run `mise lock --global`.
+# Then save the changes with `chezmoi add ~/.config/mise`, and commit them.
 
-# The oldest mise these dotfiles work with. The install scripts install this
-# version on a new machine and update an older mise to it, then mise updates
-# itself. Older versions stop with an error.
+# The install scripts install this mise, and update an older one to it
 min_version = "2026.12.10"
 
 [settings]

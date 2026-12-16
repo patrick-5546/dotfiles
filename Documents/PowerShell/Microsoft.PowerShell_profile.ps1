@@ -6,7 +6,6 @@ $ProfilePath = $PSScriptRoot
 . $ProfilePath/ssh.autocomplete.ps1
 
 ## PSReadLine configuration
-# PSReadLine comes with PowerShell 7, which loads it without Import-Module
 Set-PSReadLineOption -EditMode Vi
 # A beam cursor in insert mode and a block in command mode, like in zsh.
 # starship init, below, keeps this handler and adds its own
