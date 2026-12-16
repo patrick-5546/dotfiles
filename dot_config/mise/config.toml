@@ -17,9 +17,8 @@
 
 # The oldest mise these dotfiles work with. The install scripts install this
 # version on a new machine and update an older mise to it, then mise updates
-# itself. Older versions stop with an error. 2026.11.8 is the first that
-# zsh's history lock file and WSL's Windows PATH don't slow down at every prompt.
-min_version = "2026.11.8"
+# itself. Older versions stop with an error.
+min_version = "2026.12.10"
 
 [settings]
 # Platforms that mise.lock has downloads for. To set up another kind of machine,
@@ -72,7 +71,7 @@ neovim = "latest"
 node = "lts"
 # mmdc, which snacks.nvim draws Mermaid diagrams with. Puppeteer's build script
 # downloads the headless Chrome it needs to ~/.cache/puppeteer
-"npm:@mermaid-js/mermaid-cli" = { version = "latest", os = ["macos"], allow_builds = ["puppeteer"], trust_policy_excludes = ["chromium-bidi@157.0.8090-0"] }
+"npm:@mermaid-js/mermaid-cli" = { version = "latest", os = ["macos"], allow_builds = ["puppeteer"] }
 ripgrep = "latest"
 starship = "latest"
 # mise skips tmux on Windows, which it has no builds for

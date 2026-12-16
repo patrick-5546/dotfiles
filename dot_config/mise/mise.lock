@@ -2328,13 +2328,15 @@ url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-x64.zip"
 
 [[tools."npm:@mermaid-js/mermaid-cli"]]
 version = "12.2.0"
-aube = { path = "locks/npm-mermaid-js-mermaid-cli/12.2.0~a166a2bd", digest = "sha256:5b4e1dd01227a5efafa3a1a38882d73f8ce4613141e4702ac9c751ad7bda9f90" }
+aube = { path = "locks/npm-mermaid-js-mermaid-cli/12.2.0~ce5aa16f", digest = "sha256:5b4e1dd01227a5efafa3a1a38882d73f8ce4613141e4702ac9c751ad7bda9f90" }
 backend = "npm:@mermaid-js/mermaid-cli"
 specifiers = ["latest"]
 
 [tools."npm:@mermaid-js/mermaid-cli".options]
 allow_builds = '["puppeteer"]'
-trust_policy_excludes = '["chromium-bidi@157.0.8090-0"]'
+
+[tools."npm:@mermaid-js/mermaid-cli".provenance]
+repository = "github.com/mermaid-js/mermaid-cli"
 
 [[tools.ripgrep]]
 version = "16.0.0"
@@ -2393,7 +2395,6 @@ url_api = "https://api.github.com/repos/starship/starship/releases/assets/650074
 version = "3.8"
 backend = "aqua:tmux/tmux-builds"
 specifiers = ["latest"]
-unsupported_platforms = ["windows-x64"]
 
 [tools.tmux."platforms.linux-arm64"]
 checksum = "sha256:f399311b1159705e69839eaf4f6f68c8b8540dc3a8538b87c30dedb9c3c7fc23"
