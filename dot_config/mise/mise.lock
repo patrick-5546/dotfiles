@@ -1455,7 +1455,7 @@ url = "https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3
 checksum = "sha256:8307d1893da5f6b56bac3c8068e775c08875f3569a97ab9219d33eb3c4015d36"
 
 [[tools.atuin]]
-version = "18.26.0"
+version = "18.27.0"
 backend = "aqua:atuinsh/atuin"
 specifiers = ["latest"]
 
@@ -1463,27 +1463,27 @@ specifiers = ["latest"]
 libc = "musl"
 
 [tools.atuin."platforms.linux-arm64"]
-checksum = "sha256:00869644839922675c5ab9533a4a982bc0256d62d627f84b55ead35ebba4b911"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/825289811"
+checksum = "sha256:7c695a8371f22e1093cdc8133d8cc06bfb1b099192ba0ea1b006aa4ac11715ff"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.27.0/atuin-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/853082924"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.linux-x64"]
-checksum = "sha256:3a5dfc6c8d627c3e21721c68f4705c6c50c579b6df5ca7c833d22b72a0e41c1f"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/825290116"
+checksum = "sha256:c6405dd5d6b55b457d158b50f35e8746a731af9b61d1878e340ad43dc5835463"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.27.0/atuin-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/853083283"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.macos-arm64"]
-checksum = "sha256:d339516ed61ea550b0bfd3c5376f54d1b33a76aadaa3afb8485720b9abdd1c97"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/825289722"
+checksum = "sha256:a408a3fb974ef52e145bb849f839e6d77c5aa66ffea929f4248a9f382d508abe"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.27.0/atuin-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/853082808"
 provenance = "github-attestations"
 
 [tools.atuin."platforms.windows-x64"]
-checksum = "sha256:1f2f5f2fdefa558841b11f34414679fafefb4537debe7087530e36b3b1f2ffeb"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/825290081"
+checksum = "sha256:2c17d971835b064bbc4435468c74285d094f28bf39f82cc76f906557ca5af69b"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.27.0/atuin-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/853083212"
 provenance = "github-attestations"
 
 [[tools.bat]]
@@ -1799,25 +1799,25 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/829691011"
 provenance = "github-attestations"
 
 [[tools.go]]
-version = "1.27.4"
+version = "1.27.5"
 backend = "core:go"
 specifiers = ["latest"]
 
 [tools.go."platforms.linux-arm64"]
-checksum = "sha256:3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92"
-url = "https://dl.google.com/go/go1.27.4.linux-arm64.tar.gz"
+checksum = "sha256:6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
+url = "https://dl.google.com/go/go1.27.5.linux-arm64.tar.gz"
 
 [tools.go."platforms.linux-x64"]
-checksum = "sha256:7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
-url = "https://dl.google.com/go/go1.27.4.linux-amd64.tar.gz"
+checksum = "sha256:174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+url = "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz"
 
 [tools.go."platforms.macos-arm64"]
-checksum = "sha256:91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4"
-url = "https://dl.google.com/go/go1.27.4.darwin-arm64.tar.gz"
+checksum = "sha256:fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0"
+url = "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz"
 
 [tools.go."platforms.windows-x64"]
-checksum = "sha256:178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e"
-url = "https://dl.google.com/go/go1.27.4.windows-amd64.zip"
+checksum = "sha256:d32fac0b088b92c35df5c230fd5e8a71f3b68c5196c5c53dd349cbcb989e1847"
+url = "https://dl.google.com/go/go1.27.5.windows-amd64.zip"
 
 [[tools.imagemagick]]
 version = "7.1.2_31"
@@ -2285,46 +2285,46 @@ url = "https://conda.anaconda.org/conda-forge/osx-arm64/make-4.4.1-h63fc045_4.co
 conda_deps = []
 
 [[tools.neovim]]
-version = "0.12.7"
+version = "0.13.0"
 backend = "vfox:jdx/vfox-neovim"
 specifiers = ["latest"]
 
 [tools.neovim."platforms.linux-arm64"]
-checksum = "sha256:30a7b798b35426f6d3197c6b780f6f3860125c14f8cc12d10df1d43e60aee4eb"
-url = "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-linux-arm64.tar.gz"
+checksum = "sha256:2b7008f7f7dbf794b5d9e9a21422d629b4e46df98954b67eca1e0700c21f98b8"
+url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-arm64.tar.gz"
 
 [tools.neovim."platforms.linux-x64"]
-checksum = "sha256:bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12"
-url = "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-linux-x86_64.tar.gz"
+checksum = "sha256:c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0"
+url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz"
 
 [tools.neovim."platforms.macos-arm64"]
-checksum = "sha256:465d836c7a5bf950f026c4f2debc4764f5699a26e56f431da098bcbbfeab2c70"
-url = "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-macos-arm64.tar.gz"
+checksum = "sha256:e7370c530d093f0e3091fb49a0251f541bfa2dcadc09f39acc78521e0f011c47"
+url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-macos-arm64.tar.gz"
 
 [tools.neovim."platforms.windows-x64"]
-checksum = "sha256:c487a2c4fbbe633b62e2c981dbd775c1fd01e11312043d15ca613532565e54ab"
-url = "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-win64.zip"
+checksum = "sha256:9d740f043722c2c400d36d8ca3fd2e56b8b4438c2dc52e4070111a91194537b8"
+url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-win64.zip"
 
 [[tools.node]]
-version = "26.14.0"
+version = "26.15.0"
 backend = "core:node"
 specifiers = ["lts"]
 
 [tools.node."platforms.linux-arm64"]
-checksum = "sha256:206121672327663b8b41d73a3a72bd412f4e5d336aad55cbdb3abe4af06787c7"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-arm64.tar.gz"
+checksum = "sha256:7fee839b2ac4e5f1ed4cf56c2e484b317e9ca8e06b7829fa10ba465a98251e67"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-arm64.tar.gz"
 
 [tools.node."platforms.linux-x64"]
-checksum = "sha256:a7fa9204c3f21869de0e3e6658ad8fbd119ade99de373d5791c3b72a7f34341c"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-linux-x64.tar.gz"
+checksum = "sha256:a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz"
 
 [tools.node."platforms.macos-arm64"]
-checksum = "sha256:1c65aaa7d4f1a86e3448f09c536ea45f6e23e2ef472390eee080e9a8deb9a1fe"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz"
+checksum = "sha256:6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz"
 
 [tools.node."platforms.windows-x64"]
-checksum = "sha256:3a86e25cddbf8d669289f91130c59ba6b0d4a0f4726a5a1d85f26ea50806920c"
-url = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-win-x64.zip"
+checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53"
+url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 
 [[tools."npm:@mermaid-js/mermaid-cli"]]
 version = "12.2.0"
@@ -2367,29 +2367,33 @@ url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16
 url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780739355"
 
 [[tools.starship]]
-version = "1.27.0"
+version = "1.28.0"
 backend = "aqua:starship/starship"
 specifiers = ["latest"]
 
 [tools.starship."platforms.linux-arm64"]
-checksum = "sha256:341f5cbf24699fa0b27ec88965ad25f862ea09e15d35a543fd6ffdff1d2aa00d"
-url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/650074383"
+checksum = "sha256:d29296faadd11db877086492dca0a3e8bb042ddaf9c3501323102a35ea20a499"
+checksum_source = "mise-versions"
+url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245104"
 
 [tools.starship."platforms.linux-x64"]
-checksum = "sha256:3b94758850901717eb36aa1b53f8492c1322506ec6d41273bc6151e79ed8e4a1"
-url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/650074501"
+checksum = "sha256:354eb37cf2e7ccbaead900d07e7b2f20e3e981ad0b2e6ea1390572fc5cb1d136"
+checksum_source = "mise-versions"
+url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245351"
 
 [tools.starship."platforms.macos-arm64"]
-checksum = "sha256:5362da8cb2928f98f3ce0ffda697cf0f8de70081db000dae316d6d3a404f6cf0"
-url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/650074353"
+checksum = "sha256:216b41285a4e07ba8029ecc3e084f7c695186c274f4ae157d8787de25d93498e"
+checksum_source = "mise-versions"
+url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245030"
 
 [tools.starship."platforms.windows-x64"]
-checksum = "sha256:7764f861805376af2812dd78c84fadc16b714cf3f346baed9b597bfda8484403"
-url = "https://github.com/starship/starship/releases/download/v1.27.0/starship-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/starship/starship/releases/assets/650074470"
+checksum = "sha256:072c2829e53d009b32bfa11a176900c2e7ee8348245bcc5b48e4f283519be227"
+checksum_source = "mise-versions"
+url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/starship/starship/releases/assets/841245308"
 
 [[tools.tmux]]
 version = "3.8"
@@ -2412,32 +2416,32 @@ url = "https://github.com/tmux/tmux-builds/releases/download/v3.8/tmux-3.8-macos
 url_api = "https://api.github.com/repos/tmux/tmux-builds/releases/assets/721688988"
 
 [[tools.uv]]
-version = "0.13.13"
+version = "0.13.14"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-arm64"]
-checksum = "sha256:0fde2c32458c8679c6abfd391a99a3c313527d777859ac2331aa9882bff0aa9e"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832743801"
+checksum = "sha256:491d65a789c851fd4c05d7bcd053086bcfd0c949f4bacf80dff267da2d2b16bc"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951053"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744071"
+checksum = "sha256:7102a7a85acbd33cd847451ead0b1e955ce28029e17ddb6bcc2bbc35f8fa2595"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951552"
 provenance = "github-attestations"
 
 [tools.uv."platforms.macos-arm64"]
-checksum = "sha256:9e859ab62a9ad9a37ad8f33bb6982fd1529f1d6cd166355b77eb30fec703a5e5"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832743768"
+checksum = "sha256:698daab0890891db80485b6f400c1952b322c651f0a2a0213ce933da91e6a368"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951007"
 provenance = "github-attestations"
 
 [tools.uv."platforms.windows-x64"]
-checksum = "sha256:b656d0fee47bfac6d2656743c74131b248aaadcfa7359fa0b0c05b07d8ed576a"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744048"
+checksum = "sha256:6590eab7ee7abf178b34ac8213e3b9ecff61c79c04a4f84cc381481cd0269113"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951524"
 provenance = "github-attestations"
 
 [[tools.yazi]]
