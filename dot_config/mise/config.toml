@@ -46,6 +46,9 @@ bat = { version = "latest", libc = "musl" }
 "conda:btop" = { version = "latest", os = ["linux", "macos"] }
 # macOS ships openrsync instead of GNU rsync, which lacks some of its options
 "conda:rsync" = { version = "latest", os = ["macos"] }
+# Lets snacks.nvim show the math in Markdown. It downloads the LaTeX packages it
+# needs when it first uses them
+"conda:tectonic" = { version = "latest", os = ["macos"] }
 # The tree-sitter CLI, which nvim-treesitter builds parsers with. Its official
 # builds need glibc 2.39 (Ubuntu 24.04) since 0.26.1, the oldest version
 # nvim-treesitter supports, so use conda-forge's build until the dotfiles drop

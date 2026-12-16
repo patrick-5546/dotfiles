@@ -31,14 +31,14 @@ and started from its [starter](https://github.com/LazyVim/starter), whose [LICEN
     - A session for each folder, not each branch
     - None when Neovim starts on files, as tools that open `$EDITOR` do, until you restore one
   - [`render-markdown.lua`](lua/plugins/render-markdown.lua): nothing fills the space around code blocks' language
-    names
+    names, and snacks shows the math instead
   - [`snacks.lua`](lua/plugins/snacks.lua):
     - My fork, whose status column shows relative and absolute line numbers separately
     - Ctrl+P finds files
     - A custom dashboard header
-    - Images show in image files, and inline in Markdown, as do Mermaid diagrams on macOS
+    - Images show in image files, and inline in Markdown, as do math and Mermaid diagrams on macOS
     - The file and grep pickers, and the explorer, include hidden files
   - [`tmux-navigator.lua`](lua/plugins/tmux-navigator.lua): Ctrl+H, J, K and L move between Neovim windows and tmux
     panes. Not on Windows, which has no tmux
   - [`tokyonight.lua`](lua/plugins/tokyonight.lua): the night style
-  - [`treesitter.lua`](lua/plugins/treesitter.lua): installs the SystemVerilog parser
+  - [`treesitter.lua`](lua/plugins/treesitter.lua): installs the LaTeX and SystemVerilog parsers

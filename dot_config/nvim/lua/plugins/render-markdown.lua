@@ -6,6 +6,8 @@ return {
       code = {
         language_border = "",
       },
+      -- snacks.nvim shows math, as images
+      latex = { enabled = false },
     },
   },
 }
