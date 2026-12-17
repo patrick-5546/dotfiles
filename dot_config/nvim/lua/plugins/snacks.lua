@@ -1,3 +1,14 @@
+-- The browser that mmdc draws Mermaid diagrams in
+for _, chrome in ipairs({
+  "google-chrome-stable",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+}) do
+  if vim.fn.executable(chrome) == 1 then
+    vim.env.PUPPETEER_EXECUTABLE_PATH = vim.fn.exepath(chrome)
+    break
+  end
+end
+
 return {
   {
     -- https://github.com/patrick-5546/snacks.nvim: my fork of https://github.com/folke/snacks.nvim

@@ -55,6 +55,9 @@ The files I think are most notable are listed below:
       winget install --exact --id Git.Git --source winget
       ```
 
+    - Optional, on Ubuntu and macOS: [Google Chrome](https://www.google.com/chrome/), which draws the Mermaid diagrams
+      in Neovim
+
 2. Install chezmoi in `~/.local/bin`, pulling and applying the latest changes. On Ubuntu and macOS:
 
     ```text

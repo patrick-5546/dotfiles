@@ -31,7 +31,7 @@ bat = { version = "latest", libc = "musl" }
 "conda:btop" = { version = "latest", os = ["linux", "macos"] }
 # Lets snacks.nvim show the math in Markdown. It downloads the LaTeX packages it
 # needs when it first uses them
-"conda:tectonic" = { version = "latest", os = ["macos"] }
+"conda:tectonic" = { version = "latest", os = ["linux", "macos"] }
 # The tree-sitter CLI, which nvim-treesitter builds parsers with. Its official
 # builds need glibc 2.39 (Ubuntu 24.04) since 0.26.1, the oldest version
 # nvim-treesitter supports, so use conda-forge's build until the dotfiles drop
@@ -53,9 +53,8 @@ lsd = "latest"
 make = { version = "latest", os = ["macos"] }
 neovim = "latest"
 node = "lts"
-# mmdc, which snacks.nvim draws Mermaid diagrams with. Puppeteer's build script
-# downloads the headless Chrome it needs to ~/.cache/puppeteer
-"npm:@mermaid-js/mermaid-cli" = { version = "latest", os = ["macos"], allow_builds = ["puppeteer"] }
+# mmdc, which snacks.nvim draws Mermaid diagrams with
+"npm:@mermaid-js/mermaid-cli" = { version = "latest", os = ["linux", "macos"] }
 ripgrep = "latest"
 starship = "latest"
 # mise skips tmux on Windows, which it has no builds for

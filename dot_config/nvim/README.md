@@ -35,7 +35,7 @@ and started from its [starter](https://github.com/LazyVim/starter), whose [LICEN
     - My fork, whose status column shows relative and absolute line numbers separately
     - Ctrl+P finds files
     - A custom dashboard header
-    - Images show in image files, and inline in Markdown, as do math and Mermaid diagrams on macOS
+    - Images show in image files, and inline in Markdown, as do math and Mermaid diagrams
     - The file and grep pickers, and the explorer, include hidden files
   - [`tmux-navigator.lua`](lua/plugins/tmux-navigator.lua): Ctrl+H, J, K and L move between Neovim windows and tmux
     panes. Not on Windows, which has no tmux
