@@ -28,9 +28,9 @@ and started from its [starter](https://github.com/LazyVim/starter), whose [LICEN
   - [`mason.lua`](lua/plugins/mason.lua): installs rumdl and Verible, and not markdownlint-cli2
   - [`persistence.lua`](lua/plugins/persistence.lua):
     - A session for each folder, not each branch
-    - None when Neovim starts on files, as tools that open `$EDITOR` do, until you restore one
+    - None when Neovim starts on files, until you restore one
   - [`render-markdown.lua`](lua/plugins/render-markdown.lua): nothing fills the space around code blocks' language
-    names, and snacks shows the math instead
+    names, and it doesn't show math
   - [`snacks.lua`](lua/plugins/snacks.lua):
     - My fork, whose status column shows relative and absolute line numbers separately
     - Ctrl+P finds files
@@ -38,6 +38,6 @@ and started from its [starter](https://github.com/LazyVim/starter), whose [LICEN
     - Images show in image files, and inline in Markdown, as do math and Mermaid diagrams
     - The file and grep pickers, and the explorer, include hidden files
   - [`tmux-navigator.lua`](lua/plugins/tmux-navigator.lua): Ctrl+H, J, K and L move between Neovim windows and tmux
-    panes. Not on Windows, which has no tmux
+    panes. Not on Windows
   - [`tokyonight.lua`](lua/plugins/tokyonight.lua): the night style
   - [`treesitter.lua`](lua/plugins/treesitter.lua): installs the LaTeX and SystemVerilog parsers
