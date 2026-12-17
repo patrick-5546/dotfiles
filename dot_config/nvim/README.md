@@ -8,7 +8,6 @@ and started from its [starter](https://github.com/LazyVim/starter), whose [LICEN
 - [`lua/config/lazy.lua`](lua/config/lazy.lua):
   - [Extras](https://www.lazyvim.org/extras): the snacks explorer and picker, Markdown, Python, chezmoi and dotfiles
   - netrw and luarocks are disabled
-  - Plugin updates are notified
 - [`lua/config/options.lua`](lua/config/options.lua):
   - No format on save
   - pyrefly is the Python language server
