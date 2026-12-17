@@ -23,7 +23,7 @@ and started from its [starter](https://github.com/LazyVim/starter), whose [LICEN
   - [`chezmoi.lua`](lua/plugins/chezmoi.lua): saving a file in chezmoi's source doesn't apply it
   - [`conform.lua`](lua/plugins/conform.lua): formats Markdown with rumdl, then markdown-toc
   - [`lint.lua`](lua/plugins/lint.lua): doesn't run markdownlint-cli2
-  - [`lspconfig.lua`](lua/plugins/lspconfig.lua): Verible's problems show once
+  - [`lspconfig.lua`](lua/plugins/lspconfig.lua): Verible's problems show once, and marksman is disabled
   - [`lualine.lua`](lua/plugins/lualine.lua): shows up to 8 parts of the file's path, not 3
   - [`mason.lua`](lua/plugins/mason.lua): installs rumdl and Verible, and not markdownlint-cli2
   - [`persistence.lua`](lua/plugins/persistence.lua):
