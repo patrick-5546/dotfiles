@@ -21,6 +21,7 @@ Documents
 .homebrew
 Library
 .chezmoiscripts/install-desktop-apps-macos.sh
+.chezmoiscripts/install-terminfo-macos.sh
 .chezmoiscripts/set-defaults-macos.sh
 {{- end }}
 
