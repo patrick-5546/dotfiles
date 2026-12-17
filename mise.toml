@@ -11,7 +11,8 @@
 
 [tools]
 actionlint = "latest"
-powershell-core = "latest"
+# On Windows a pwsh shim would block the chezmoi script that upgrades mise.
+powershell-core = { version = "latest", os = ["linux", "macos"] }
 python = "latest"  # 3.11 or later, for tomllib
 rumdl = "latest"
 shellcheck = "latest"

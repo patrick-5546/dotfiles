@@ -54,12 +54,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/powershell-7.7.1-osx-arm64.tar.gz"
 url_api = "https://api.github.com/repos/PowerShell/PowerShell/releases/assets/851857800"
 
-[tools.powershell-core."platforms.windows-x64"]
-checksum = "sha256:8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48"
-checksum_source = "mise-versions"
-url = "https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x64.zip"
-url_api = "https://api.github.com/repos/PowerShell/PowerShell/releases/assets/851859545"
-
 [[tools.python]]
 version = "3.15.3"
 backend = "core:python"
