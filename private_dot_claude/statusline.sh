@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Claude Code status line: [host |] model effort | dir | git branch | context % | usage limits
+# Claude Code status line: host | model effort | dir | git branch | context % | usage limits
 # Quiet by design: any failure just omits that segment.
 export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
 input=$(cat 2>/dev/null)
@@ -47,11 +47,8 @@ add() {
   if [ -z "$out" ]; then out="$1"; else out="${out}${sep}$1"; fi
 }
 
-# Only over SSH, to tell a remote session from a local one
-if [ -n "$SSH_CONNECTION" ]; then
-  host=$(hostname -s 2>/dev/null)
-  [ -n "$host" ] && add "${c_host}${host}${rst}"
-fi
+host=$(hostname -s 2>/dev/null)
+[ -n "$host" ] && add "${c_host}${host}${rst}"
 
 [ -n "$model" ] && add "${c_model}${model}${effort:+ $effort}${rst}"
 
