@@ -98,6 +98,17 @@ output=$(printf 'protocol=https\nhost=github.com\n\n' | GIT_TERMINAL_PROMPT=0 gi
 grep -q '^password=.' <<<"$output" || fail "git didn't get GitHub credentials from gh: $output"
 echo "::endgroup::"
 
+echo "::group::Check that tools' git settings stay out of the dotfiles"
+# Tools save their settings with git config --global, which writes to
+# ~/.gitconfig rather than to the dotfiles' file
+git config --global credential.https://example.com.username user@example.com
+saved=$(git config --file "$HOME/.gitconfig" credential.https://example.com.username) || true
+output=$(chezmoi status 2>&1) || true
+if [ "$saved" != user@example.com ] || [ -n "$output" ]; then
+    fail "git config --global should write to ~/.gitconfig, which chezmoi doesn't manage. chezmoi status: $output"
+fi
+echo "::endgroup::"
+
 echo "::group::Check zsh"
 # GitHub's Ubuntu image makes everything in /usr/share writable by everyone,
 # including zsh's completion directories, so compinit would ask whether to use
@@ -158,7 +169,7 @@ output=$(print text | bat --color=always --paging=never 2>&1)
 output=$(print -- "--- a/a.txt\n+++ b/a.txt\n@@ -1 +1,2 @@\n text\n+new" | delta --paging=never 2>&1)
 [[ $output == *"38;2;192;202;245"* ]] || print "delta doesn'\''t use TokyoNight Night: $output"
 '
-tools=(atuin bat btop delta dust fd fzf gh go lazygit lsd magick node npm nvim rg starship tmux tree-sitter uv uvx ya yazi zoxide)
+tools=(atuin bat btop delta dust fd fzf gh go jq lazygit lsd magick node npm nvim rg starship tmux tree-sitter uv uvx ya yazi zoxide)
 output=$(in_pty zsh -i -c "$zsh_checks" zsh "${tools[@]}") && status=0 || status=$?
 if [ "$status" -ne 0 ] || [ -n "$output" ]; then
     fail "The zsh checks exited with $status and printed: $output"

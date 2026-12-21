@@ -86,7 +86,7 @@ if ($LASTEXITCODE -ne 0 -or $output.Trim()) { Fail "PowerShell printed on startu
 # Prints the problems it finds
 $checks = @'
 $installs = Join-Path $env:LOCALAPPDATA 'mise\installs'
-$tools = 'atuin', 'bat', 'delta', 'dust', 'fd', 'fzf', 'gh', 'go', 'lazygit', 'lsd',
+$tools = 'atuin', 'bat', 'delta', 'dust', 'fd', 'fzf', 'gh', 'go', 'jq', 'lazygit', 'lsd',
     'node', 'npm', 'nvim', 'rg', 'starship', 'tree-sitter', 'uv', 'uvx', 'ya', 'yazi', 'zoxide'
 foreach ($tool in $tools) {
     $source = (Get-Command $tool -ErrorAction Ignore | Select-Object -First 1).Source
@@ -102,6 +102,8 @@ $ctrlR = (Get-PSReadLineKeyHandler -Chord 'Ctrl+r' | Where-Object Key -eq 'Ctrl+
 if ($ctrlR -ne 'Runs Atuin search') { "Ctrl+r runs '$ctrlR', not Atuin" }
 $upArrow = (Get-PSReadLineKeyHandler -Chord 'UpArrow' | Where-Object Key -eq 'UpArrow').Function
 if ($upArrow -ne 'HistorySearchBackward') { "UpArrow runs '$upArrow', not HistorySearchBackward" }
+$output = atuin config check 2>&1 | Out-String
+if ($LASTEXITCODE -ne 0) { "atuin config check: $output" }
 if (-not (Get-Command __zoxide_z -ErrorAction Ignore)) { "zoxide isn't initialized" }
 # TokyoNight Night's text color, which bat and delta only use if they find the theme
 $env:COLORTERM = 'truecolor'
