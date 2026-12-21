@@ -7,6 +7,7 @@ reference_dotfiles
 
 # windows files
 {{ if ne .chezmoi.os "windows" -}}
+AppData
 Documents
 .chezmoiscripts/decrypt-private-key-windows.ps1
 .chezmoiscripts/install-cli-tools-windows.ps1
@@ -28,6 +29,7 @@ Library
 # unix files
 {{ if eq .chezmoi.os "windows" -}}
 .claude/hooks
+.config/bat
 .config/btop
 .config/tmux
 .config/zsh

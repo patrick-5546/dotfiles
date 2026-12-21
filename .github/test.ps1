@@ -103,6 +103,13 @@ if ($ctrlR -ne 'Runs Atuin search') { "Ctrl+r runs '$ctrlR', not Atuin" }
 $upArrow = (Get-PSReadLineKeyHandler -Chord 'UpArrow' | Where-Object Key -eq 'UpArrow').Function
 if ($upArrow -ne 'HistorySearchBackward') { "UpArrow runs '$upArrow', not HistorySearchBackward" }
 if (-not (Get-Command __zoxide_z -ErrorAction Ignore)) { "zoxide isn't initialized" }
+# TokyoNight Night's text color, which bat and delta only use if they find the theme
+$env:COLORTERM = 'truecolor'
+$diff = "--- a/a.txt`n+++ b/a.txt`n@@ -1 +1,2 @@`n text`n+new"
+$output = 'text' | bat --color=always --paging=never 2>&1 | Out-String
+if ($output -notmatch '38;2;192;202;245') { "bat doesn't use TokyoNight Night: $output" }
+$output = $diff | delta --paging=never 2>&1 | Out-String
+if ($output -notmatch '38;2;192;202;245') { "delta doesn't use TokyoNight Night: $output" }
 '@
 $output = Invoke-NewPowerShell $checks
 if ($LASTEXITCODE -ne 0 -or $output.Trim()) { Fail "The PowerShell checks failed: $output" }

@@ -151,6 +151,12 @@ done
 [[ $(bindkey -M viins "^R") == *" atuin-"* ]] || print "Ctrl-R: $(bindkey -M viins "^R")"
 atuin_config=$(atuin config check 2>&1) || print "atuin config check: $atuin_config"
 (( $+functions[__zoxide_z] )) || print "zoxide isn'\''t initialized"
+# TokyoNight Night'\''s text color, which bat and delta only use if they find the theme
+export COLORTERM=truecolor
+output=$(print text | bat --color=always --paging=never 2>&1)
+[[ $output == *"38;2;192;202;245"* ]] || print "bat doesn'\''t use TokyoNight Night: $output"
+output=$(print -- "--- a/a.txt\n+++ b/a.txt\n@@ -1 +1,2 @@\n text\n+new" | delta --paging=never 2>&1)
+[[ $output == *"38;2;192;202;245"* ]] || print "delta doesn'\''t use TokyoNight Night: $output"
 '
 tools=(atuin bat btop delta dust fd fzf gh go lazygit lsd magick node npm nvim rg starship tmux tree-sitter uv uvx ya yazi zoxide)
 output=$(in_pty zsh -i -c "$zsh_checks" zsh "${tools[@]}") && status=0 || status=$?

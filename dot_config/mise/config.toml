@@ -25,7 +25,9 @@ self_update.auto = true
 # Ubuntu 22.04. mise uses glibc builds for the other tools, which matters for
 # lsd: its musl build shows uid/gid instead of user names.
 atuin = { version = "latest", libc = "musl" }
-bat = { version = "latest", libc = "musl" }
+# bat and delta only load the theme in bat's config folder from bat's cache, and
+# bat fails if another version of it built the cache
+bat = { version = "latest", libc = "musl", postinstall = { run = "bat cache --build", when = "always" } }
 # btop's own releases are static Linux builds, which can't show GPUs, so use
 # conda-forge's, which has macOS builds too. btop doesn't run on Windows
 "conda:btop" = { version = "latest", os = ["linux", "macos"] }
