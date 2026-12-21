@@ -1,4 +1,5 @@
 {
+  "defaultPermissionMode": "assisted",
   "keepAlive": "busy",
   "theme": "default"
 }
