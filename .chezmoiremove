@@ -74,3 +74,6 @@ AppData/Local/nvim/init.vim
 .tmux.conf
 .tmux/plugins
 .hammerspoon
+
+# The Claude Code theme that themes/tokyonight.json replaces
+.claude/themes/dark-ansi-tokyonight.json

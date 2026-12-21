@@ -1,7 +1,0 @@
-{
-  "name": "Dark mode (ANSI colors, Tokyo Night selection)",
-  "base": "dark-ansi",
-  "overrides": {
-    "selectionBg": "#283457"
-  }
-}

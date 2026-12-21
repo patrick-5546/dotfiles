@@ -3,7 +3,7 @@
        Code writes its other settings to this file. Adds the hook beside any others rather than replacing them. Leaves
        the file as it is when nothing needs changing, since rewriting it sorts the keys */ -}}
 {{- $statusLine := dict "type" "command" "command" "bash ~/.claude/statusline.sh" -}}
-{{- $theme := "custom:dark-ansi-tokyonight" -}}
+{{- $theme := "custom:tokyonight" -}}
 {{- $notify := "~/.claude/hooks/notify.sh 2>/dev/null || true" -}}
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin | trim -}}
@@ -14,9 +14,10 @@
 {{-   $_ := set $settings "statusLine" $statusLine -}}
 {{-   $changed = true -}}
 {{- end -}}
-{{- /* The theme (themes/dark-ansi-tokyonight.json) extends dark-ansi, so it replaces that or no theme, and leaves
-       any other theme picked with /theme */ -}}
-{{- if eq (get $settings "theme" | default "dark-ansi") "dark-ansi" -}}
+{{- /* The theme (themes/tokyonight.json) replaces its old name, dark-ansi or no theme, and leaves any other theme picked
+       with /theme. It extends dark because Claude Code rounds diff colors to 256 colors in themes that extend
+       dark-ansi, which turns Tokyo Night's gray */ -}}
+{{- if has (get $settings "theme" | default "dark-ansi") (list "dark-ansi" "custom:dark-ansi-tokyonight") -}}
 {{-   $_ := set $settings "theme" $theme -}}
 {{-   $changed = true -}}
 {{- end -}}
