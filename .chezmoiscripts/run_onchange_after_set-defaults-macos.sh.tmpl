@@ -37,10 +37,11 @@ defaults write -g NSAutomaticCapitalizationEnabled -bool false
 defaults write -g NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write -g WebAutomaticSpellingCorrectionEnabled -bool false
 
-# System Settings > Trackpad: tap to click
+# System Settings > Trackpad: tap to click, and the tracking speed
 defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
 defaults -currentHost write -g com.apple.mouse.tapBehavior -int 1
+defaults write -g com.apple.trackpad.scaling -float 1
 
 # Finder: new windows show the home folder (PfHm), searches look in the current
 # folder (SCcf), and folders are listed (Nlsv)
