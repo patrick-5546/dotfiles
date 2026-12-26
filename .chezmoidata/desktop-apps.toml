@@ -24,6 +24,8 @@ desktopApps = [
     { name = "Plezy", cask = "plezy", winget = "edde746.Plezy" },
     { name = "Rectangle", cask = "rectangle" },
     { name = "Signal", cask = "signal", winget = "OpenWhisperSystems.Signal" },
+    # Switches desktops without the animation, which macOS has no setting for
+    { name = "Space Rabbit", cask = "space-rabbit" },
     { name = "Speedtest by Ookla", mas = 1153157709, winget = "Ookla.Speedtest.Desktop" },
     # TorGuard's macOS app needs Rosetta. Add cask = "torguard" back once its
     # native app is out of beta

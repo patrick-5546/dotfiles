@@ -91,6 +91,13 @@ defaults write com.ethanbills.DockDoor showWindowsFromCurrentSpaceOnlyInSwitcher
 # showInMenuBar says, so set both. The mode is stored as JSON
 defaults write com.lujjjh.LinearMouse showInMenuBar -bool false
 defaults write com.lujjjh.LinearMouse menuBarVisibilityMode -string '"never"'
+
+# Only its own settings can add Space Rabbit to the login items
+defaults write app.spacerabbit spacerabbit.showMenuBarIcon -bool false
+# Instant App Switch, which is on by default
+defaults write app.spacerabbit spacerabbit.autoFollow -bool false
+# Instant Trackpad Swipe
+defaults write app.spacerabbit spacerabbit.threeFingerSwipe -bool true
 {{- end }}
 
 # The Dock and Finder read their settings when they start. A fresh machine may
