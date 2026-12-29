@@ -18,5 +18,5 @@ UniGetUI, one of the desktop apps, or install it with `winget install --exact --
 | [Carnac](https://github.com/Code52/carnac) | Shows the keys you press, for presentations and screen recordings | `code52.Carnac` |
 | [NanaZip](https://github.com/M2Team/NanaZip) | Opens and creates archives. A 7-Zip fork that's in the Windows 11 context menu | `M2Team.NanaZip` |
 | [Rufus](https://rufus.ie) | Creates bootable USB drives | `Rufus.Rufus` |
-| [Windows Terminal](https://github.com/microsoft/terminal) | Terminal, preinstalled on Windows 11. My settings are in [`windows_terminal/`](./windows_terminal/) | `Microsoft.WindowsTerminal` |
-| [WSL](https://learn.microsoft.com/windows/wsl/) | Runs Linux. `wsl --install` installs it with Ubuntu, which the dotfiles also support. My config is in [`wsl/`](./wsl/) | `Microsoft.WSL` |
+| [Windows Terminal](https://github.com/microsoft/terminal) | Terminal, preinstalled on Windows 11 | `Microsoft.WindowsTerminal` |
+| [WSL](https://learn.microsoft.com/windows/wsl/) | Runs Linux. `wsl --install` installs it with Ubuntu, which the dotfiles also support | `Microsoft.WSL` |
