@@ -12,6 +12,8 @@ desktopApps = [
     { name = "Ghostty", cask = "ghostty" },
     # Makes clicks on background Ghostty and Safari windows land: dot_config/hammerspoon
     { name = "Hammerspoon", cask = "hammerspoon" },
+    # Has the prompt's icons, for VS Code's terminal. Ghostty has its own
+    { name = "JetBrainsMono Nerd Font", cask = "font-jetbrains-mono-nerd-font" },
     { name = "LinearMouse", cask = "linearmouse" },
     { name = "Maccy", cask = "maccy" },
     { name = "Microsoft To Do", mas = 1274495053, msstore = "9NBLGGH5R558" },

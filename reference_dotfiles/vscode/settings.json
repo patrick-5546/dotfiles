@@ -15,6 +15,7 @@
     "terminal.integrated.allowChords": false,
     "terminal.integrated.sendKeybindingsToShell": true,  // enable terminal keyboard shortcuts
     "terminal.integrated.scrollback": 10000,
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono'",  // has the prompt's icons
     "terminal.integrated.fontSize": 12,
     "terminal.integrated.enableMultiLinePasteWarning": false,
 
