@@ -37,7 +37,8 @@ jobs:
           sudo apt-get install -y zsh vim vim-tiny
       - name: Lint
         env:
-          # zizmor's online audits check the pinned actions against GitHub
+          # arbitre's online checks look up the pinned actions on GitHub
+          ARBITRE_ONLINE: "1"
           GH_TOKEN: ${{ github.token }}
         run: .github/lint.sh
 
@@ -56,6 +57,8 @@ jobs:
           # the packages that GitHub's runners come with
           - name: ubuntu 22.04
             os: ubuntu-26.04
+            # Dependabot doesn't update images in a matrix, so a digest would go stale
+            # arbitre ignore=unpinned-images
             container: ubuntu:22.04
           - name: macos
             os: macos-26
