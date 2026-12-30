@@ -31,6 +31,29 @@ url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_
 url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924919"
 provenance = "github-attestations"
 
+[[tools.chezmoi]]
+version = "2.75.0"
+backend = "aqua:twpayne/chezmoi"
+specifiers = ["latest"]
+
+[tools.chezmoi."platforms.linux-arm64"]
+checksum = "sha256:e591b245c90a553ca7c5cdf124db4f91fecce93a7e1d8ebdb7bc9cca07143133"
+url = "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/852919081"
+provenance = "cosign"
+
+[tools.chezmoi."platforms.linux-x64"]
+checksum = "sha256:b98d9f3b398399417924a8f999b36a3bad6f970d0758897f7299abf437e18f84"
+url = "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_linux-glibc_amd64.tar.gz"
+url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/852919254"
+provenance = "cosign"
+
+[tools.chezmoi."platforms.macos-arm64"]
+checksum = "sha256:685845cb4018e9c99c6ab3aa8d14bef095f2d3eef74daf18bf88001bd69de013"
+url = "https://github.com/twpayne/chezmoi/releases/download/v2.75.0/chezmoi_2.75.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/852919069"
+provenance = "cosign"
+
 [[tools.powershell-core]]
 version = "7.7.1"
 backend = "aqua:PowerShell/PowerShell"

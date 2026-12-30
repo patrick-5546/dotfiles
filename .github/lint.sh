@@ -4,7 +4,7 @@
 # scripts with shellcheck, zsh files with zsh -n, PowerShell with its parser,
 # TOML, YAML and git config syntax, Markdown with rumdl, the GitHub workflows
 # with actionlint and zizmor, and that dot_vimrc loads in vim and vim.tiny (vi
-# without +eval) without errors. Needs chezmoi, zsh, and the tools in mise.toml.
+# without +eval) without errors. Needs zsh and the tools in mise.toml.
 # zizmor runs its online audits only with GH_TOKEN, which CI sets.
 set -euo pipefail
 cd "$(dirname "$0")/.."
