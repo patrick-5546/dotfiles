@@ -4,7 +4,7 @@
 # Then save the changes with `chezmoi add ~/.config/mise`, and commit them.
 
 # The install scripts install this mise, and update an older one to it
-min_version = "2026.12.10"
+min_version = "2026.12.11"
 
 [settings]
 # Platforms that mise.lock has downloads for. To set up another kind of machine,
