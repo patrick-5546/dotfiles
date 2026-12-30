@@ -28,16 +28,17 @@ jobs:
           persist-credentials: false
       # The tools in mise.toml, at the versions in mise.lock
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      - name: Install zsh, Vim and chezmoi
+        with:
+          minimum_release_age: 7d
+      - name: Install zsh and Vim
         run: |
           sudo apt-get update
           # vim-tiny is vi on minimal installs, which dot_vimrc must load in too
           sudo apt-get install -y zsh vim vim-tiny
-          sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
-          echo "$HOME/.local/bin" >>"$GITHUB_PATH"
       - name: Lint
         env:
-          # zizmor's online audits check the pinned actions against GitHub
+          # arbitre's online checks look up the pinned actions on GitHub
+          ARBITRE_ONLINE: "1"
           GH_TOKEN: ${{ github.token }}
         run: .github/lint.sh
 
@@ -56,6 +57,8 @@ jobs:
           # the packages that GitHub's runners come with
           - name: ubuntu 22.04
             os: ubuntu-26.04
+            # No digest: Dependabot doesn't update images in workflows, so it would go stale
+            # arbitre ignore=unpinned-images
             container: ubuntu:22.04
           - name: macos
             os: macos-26
