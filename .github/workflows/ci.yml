@@ -28,6 +28,8 @@ jobs:
           persist-credentials: false
       # The tools in mise.toml, at the versions in mise.lock
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          minimum_release_age: 7d
       - name: Install zsh, Vim and chezmoi
         run: |
           sudo apt-get update
